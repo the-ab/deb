@@ -1,0 +1,40 @@
+Description: Read sesman ListenPort as a Unix socket
+Origin: upstream, https://github.com/neutrinolabs/xrdp/commit/f742e718f3ac578a1fae516154e5adf677f4a45a
+Backport to Debian 13 using the existing g_strncpy helper.
+Last-Update: 2026-11-28
+
+--- a/xrdp/xrdp_mm.c
++++ b/xrdp/xrdp_mm.c
+@@ -2561,7 +2561,6 @@
+ xrdp_mm_get_sesman_port(char *port, int port_bytes)
+ {
+     int fd;
+-    int error;
+     int index;
+     char *val;
+     char cfg_file[256];
+@@ -2569,8 +2568,8 @@
+     struct list *values;
+ 
+     g_memset(cfg_file, 0, sizeof(char) * 256);
+-    /* default to port 3350 */
+-    g_strncpy(port, "3350", port_bytes - 1);
++    /* An empty port selects the default sesman socket. */
++    port[0] = '\0';
+     /* see if port is in sesman.ini file */
+     g_snprintf(cfg_file, 255, "%s/sesman.ini", XRDP_CFG_PATH);
+     fd = g_file_open_ro(cfg_file);
+@@ -2593,12 +2592,7 @@
+                     if (g_strcasecmp(val, "ListenPort") == 0)
+                     {
+                         val = (char *)list_get_item(values, index);
+-                        error = g_atoi(val);
+-
+-                        if ((error > 0) && (error < 65000))
+-                        {
+-                            g_strncpy(port, val, port_bytes - 1);
+-                        }
++                        g_strncpy(port, val, port_bytes - 1);
+ 
+                         break;
+                     }

@@ -1,0 +1,160 @@
+Description: Finish a peer MCS disconnect as a normal transport close
+ A received and length-checked MCS DisconnectProviderUltimatum retires
+ the RDP transport without trying to send a second disconnect. Genuine
+ parse errors and TLS failures retain their error paths.
+Origin: other
+Forwarded: no
+Last-Update: 2026-11-28
+
+--- a/libxrdp/libxrdpinc.h
++++ b/libxrdp/libxrdpinc.h
+@@ -22,6 +22,9 @@
+ #define LIBXRDPINC_H
+ 
+ #include "xrdp_rail.h"
++
++/* A complete, decoded MCS disconnect PDU requests normal teardown. */
++#define XRDP_RECEIVE_PEER_DISCONNECT 2
+ 
+ struct list;
+ struct monitor_info;
+--- a/libxrdp/xrdp_mcs.c
++++ b/libxrdp/xrdp_mcs.c
+@@ -190,8 +190,16 @@
+     {
+         LOG_DEVEL(LOG_LEVEL_TRACE,
+                   "Received [ITU-T T.125] DisconnectProviderUltimatum");
+-        LOG(LOG_LEVEL_DEBUG, "Received disconnection request");
+-        return 1;
++        /* T.125 aligned PER encodes the full PDU in two octets.
++         * The choice octet has already been read. Keep malformed lengths
++         * on the protocol-error path and ignore the reason field (RDPBCGR). */
++        if (s->end - s->p != 1)
++        {
++            LOG(LOG_LEVEL_ERROR, "Invalid MCS DisconnectProviderUltimatum length");
++            return 1;
++        }
++        LOG(LOG_LEVEL_INFO, "RDP peer sent MCS DisconnectProviderUltimatum");
++        return XRDP_RECEIVE_PEER_DISCONNECT;
+     }
+ 
+ 
+--- a/libxrdp/xrdp_sec.c
++++ b/libxrdp/xrdp_sec.c
+@@ -1455,7 +1455,12 @@
+     int pad;
+     const char *data_signature;
+ 
+-    if (xrdp_mcs_recv(self->mcs_layer, s, chan) != 0)
++    const int receive_result = xrdp_mcs_recv(self->mcs_layer, s, chan);
++    if (receive_result == XRDP_RECEIVE_PEER_DISCONNECT)
++    {
++        return receive_result;
++    }
++    if (receive_result != 0)
+     {
+         LOG(LOG_LEVEL_ERROR, "xrdp_sec_recv: xrdp_mcs_recv failed");
+         return 1;
+--- a/libxrdp/xrdp_rdp.c
++++ b/libxrdp/xrdp_rdp.c
+@@ -491,6 +491,10 @@
+             return 0;
+         }
+ 
++        if (error == XRDP_RECEIVE_PEER_DISCONNECT)
++        {
++            return error;
++        }
+         if (error != 0)
+         {
+             LOG(LOG_LEVEL_ERROR, "xrdp_rdp_recv: xrdp_sec_recv failed");
+--- a/libxrdp/libxrdp.c
++++ b/libxrdp/libxrdp.c
+@@ -214,7 +214,13 @@
+             }
+         }
+ 
+-        if (xrdp_rdp_recv(rdp, s, &code) != 0)
++        const int receive_result = xrdp_rdp_recv(rdp, s, &code);
++        if (receive_result == XRDP_RECEIVE_PEER_DISCONNECT)
++        {
++            rv = receive_result;
++            break;
++        }
++        if (receive_result != 0)
+         {
+             LOG(LOG_LEVEL_ERROR, "libxrdp_process_data: xrdp_rdp_recv failed");
+             rv = 1;
+--- a/xrdp/xrdp_process.c
++++ b/xrdp/xrdp_process.c
+@@ -126,6 +126,7 @@
+     struct xrdp_process *pro;
+     struct stream *s;
+     int len;
++    int receive_result;
+ 
+     LOG_DEVEL(LOG_LEVEL_TRACE, "xrdp_process_data_in");
+     pro = (struct xrdp_process *)(self->callback_data);
+@@ -135,7 +136,14 @@
+     {
+         case 0:
+             /* early in connection sequence, we're in this mode */
+-            if (xrdp_process_loop(pro, 0) != 0)
++            receive_result = xrdp_process_loop(pro, 0);
++            if (receive_result == XRDP_RECEIVE_PEER_DISCONNECT)
++            {
++                /* Stop queued writes before returning to the transport loop. */
++                self->status = TRANS_STATUS_DOWN;
++                return receive_result;
++            }
++            if (receive_result != 0)
+             {
+                 LOG(LOG_LEVEL_ERROR, "xrdp_process_data_in: "
+                     "xrdp_process_loop failed");
+@@ -202,7 +210,14 @@
+         case 3:
+             /* the whole PDU is read in now process */
+             s->p = s->data;
+-            if (xrdp_process_loop(pro, s) != 0)
++            receive_result = xrdp_process_loop(pro, s);
++            if (receive_result == XRDP_RECEIVE_PEER_DISCONNECT)
++            {
++                /* Stop queued writes before returning to the transport loop. */
++                self->status = TRANS_STATUS_DOWN;
++                return receive_result;
++            }
++            if (receive_result != 0)
+             {
+                 LOG(LOG_LEVEL_ERROR, "xrdp_process_data_in: "
+                     "xrdp_process_loop failed");
+@@ -294,14 +309,15 @@
+                 break;
+             }
+         }
+-        /* send disconnect message if possible */
+-        libxrdp_disconnect(self->session);
+     }
+     else
+     {
+         LOG(LOG_LEVEL_ERROR, "xrdp_process_main_loop: libxrdp_process_incoming failed");
+-        /* this will try to send a disconnect,
+-           maybe should check that connection got far enough */
++    }
++
++    /* Only an open transport can send a server-initiated disconnect. */
++    if (self->server_trans->status == TRANS_STATUS_UP)
++    {
+         libxrdp_disconnect(self->session);
+     }
+     /* Run end in module */
+--- a/common/trans.c
++++ b/common/trans.c
+@@ -451,7 +451,7 @@
+                 self->si->cur_source = cur_source;
+             }
+         }
+-        if (trans_send_waiting(self, 0) != 0)
++        if (self->status == TRANS_STATUS_UP && trans_send_waiting(self, 0) != 0)
+         {
+             /* error */
+             self->status = TRANS_STATUS_DOWN;

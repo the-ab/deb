@@ -1,0 +1,16 @@
+--- a/xrdp/xrdp_egfx.c
++++ b/xrdp/xrdp_egfx.c
+@@ -1170,6 +1170,13 @@
+         return 0;
+     }
+ 
++    /* The peer may have already closed the RDP transport. */
++    if (egfx->session->trans->status != TRANS_STATUS_UP ||
++            egfx->session->trans->sck == (tbus)-1)
++    {
++        return xrdp_egfx_shutdown_delete(egfx);
++    }
++
+     error = xrdp_egfx_shutdown_delete_surface(egfx);
+     if (error != 0)
+     {
