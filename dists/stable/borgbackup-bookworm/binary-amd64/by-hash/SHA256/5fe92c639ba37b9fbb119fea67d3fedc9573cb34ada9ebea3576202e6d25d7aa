@@ -1,0 +1,38 @@
+Package: borgbackup
+Version: 1.4.5-1+theab1~bookworm
+Architecture: amd64
+Maintainer: Debian Borg Collective <team+borg@tracker.debian.org>
+Installed-Size: 3426
+Depends: python3 (<< 3.12), python3 (>= 3.11~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.2)
+Recommends: fuse3, python3-pyfuse3
+Suggests: borgbackup-doc
+Section: admin
+Homepage: https://borgbackup.github.io/borgbackup/
+Description: deduplicating and compressing backup program
+ Borg is a deduplicating and compressing backup program. Optionally, it
+ also supports authenticated encryption. It was forked from the attic
+ backup program.
+ .
+ The main goal of Borg is to provide an efficient and secure way to
+ backup data. The data deduplication technique used makes Borg suitable
+ for daily backups since only the changes are stored. The authenticated
+ encryption makes it suitable for backups to not fully trusted targets.
+ .
+ It can push backups to remote repositories accessed via ssh. A client
+ pushing a backup invokes "borg serve" on the repository host. It is
+ possible to restrict the ssh key to "borg serve" using the
+ authorized_keys command= clause.
+ .
+ Please note that the server and the client should be on the same
+ version of borgbackup. Using different versions of borgbackup on
+ client and server might result in 'incompatible API version' error
+ messages and a non-working backup.
+ .
+ While there is no direct operations mode for pull-type backups, you
+ can configure the backup target in append-only mode, preventing the
+ backup source from deleting or altering previous backups.
+Filename: pool/borgbackup-bookworm/borgbackup_1.4.5-1+theab1~bookworm_amd64.deb
+Size: 899908
+SHA256: e5800fff8a0294939791773c3862a8710fcb8a97b5163bfdd62519d47d32a5e0
+SHA512: 2d97d03b4ba33195d9abd60435e3801d95f323e23ff66bdac91d27188fe82ca2fa6fed4c18e5734d7a0f48678eed45d0fb3ed7ff0146ab15e38221e69941d335
+

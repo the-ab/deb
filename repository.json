@@ -11,8 +11,28 @@
     ],
     "nas-manager": [
       "amd64"
+    ],
+    "borgbackup-bookworm": [
+      "amd64",
+      "armhf"
+    ],
+    "borgbackup-trixie": [
+      "amd64",
+      "armhf"
+    ],
+    "borgbackup-jammy": [
+      "amd64",
+      "armhf"
+    ],
+    "borgbackup-noble": [
+      "amd64",
+      "armhf"
+    ],
+    "borgbackup-resolute": [
+      "amd64",
+      "armhf"
     ]
   },
   "public_url": "https://the-ab.github.io/deb/",
-  "publication": "Live signed main/u3/nas-manager APT repository. NAS dependency mirror published2026-11-15; original ODROID package bytes and historical versions preserved. Per-publication package/source/check manifests record exact evidence."
+  "publication": "Signed APT archive for shared, ODROID-U3, NAS Manager and BorgBackup packages. Per-publication manifests record package provenance."
 }

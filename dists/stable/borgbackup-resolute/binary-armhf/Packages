@@ -1,0 +1,39 @@
+Package: borgbackup
+Version: 1.4.5-1+theab1~resolute
+Architecture: armhf
+Maintainer: Debian Borg Collective <team+borg@tracker.debian.org>
+Installed-Size: 3129
+Depends: python3 (<< 3.15), python3 (>= 3.14~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)
+Recommends: fuse3, python3-pyfuse3
+Suggests: borgbackup-doc
+Section: admin
+Priority: optional
+Homepage: https://borgbackup.github.io/borgbackup/
+Description: deduplicating and compressing backup program
+ Borg is a deduplicating and compressing backup program. Optionally, it
+ also supports authenticated encryption. It was forked from the attic
+ backup program.
+ .
+ The main goal of Borg is to provide an efficient and secure way to
+ backup data. The data deduplication technique used makes Borg suitable
+ for daily backups since only the changes are stored. The authenticated
+ encryption makes it suitable for backups to not fully trusted targets.
+ .
+ It can push backups to remote repositories accessed via ssh. A client
+ pushing a backup invokes "borg serve" on the repository host. It is
+ possible to restrict the ssh key to "borg serve" using the
+ authorized_keys command= clause.
+ .
+ Please note that the server and the client should be on the same
+ version of borgbackup. Using different versions of borgbackup on
+ client and server might result in 'incompatible API version' error
+ messages and a non-working backup.
+ .
+ While there is no direct operations mode for pull-type backups, you
+ can configure the backup target in append-only mode, preventing the
+ backup source from deleting or altering previous backups.
+Filename: pool/borgbackup-resolute/borgbackup_1.4.5-1+theab1~resolute_armhf.deb
+Size: 833874
+SHA256: 04ee382b6c3a905b70b07354be804454fcde7eb8555f113972c29ffc5fa02685
+SHA512: de08da7ac53b37e65bf3cdf6eb6c2863d3f2a4b2119a2c3a9df476e291fc73450e8f9639049d26cff6e3076a5761c9f1e58f3629f4997e76f5af77480d982329
+

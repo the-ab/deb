@@ -27,3 +27,42 @@ Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg
 ```
 
 Run `sudo apt update`. Select the component and architecture for your system. For ODROID-U3 updates and recovery, see the [kernel update guide](https://github.com/the-ab/ODROID/blob/main/docs/KERNEL-UPDATES.md).
+
+## BorgBackup
+
+BorgBackup **1.4.5** is available for `amd64` and `armhf`. Select the component
+for the installed distribution.
+
+| Distribution | Component |
+| --- | --- |
+| Debian 12 | `borgbackup-bookworm` |
+| Debian 13 | `borgbackup-trixie` |
+| Ubuntu 22.04 LTS | `borgbackup-jammy` |
+| Ubuntu 24.04 LTS | `borgbackup-noble` |
+| Ubuntu 26.04 LTS | `borgbackup-resolute` |
+
+After installing the archive keyring, save the entry below as
+`/etc/apt/sources.list.d/the-ab-borgbackup.sources`. This example is for Debian
+13 on `amd64`. Select the component from the table and set the architecture
+to the output of `dpkg --print-architecture`. Disable any previously configured
+extra BorgBackup source and keep the standard distribution sources enabled
+for dependencies.
+
+```text
+Types: deb
+URIs: https://the-ab.github.io/deb/
+Suites: stable
+Components: borgbackup-trixie
+Architectures: amd64
+Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg
+```
+
+```sh
+sudo apt update
+apt-cache policy borgbackup
+sudo apt install borgbackup
+borg --version
+```
+
+`apt-cache policy` should show the version containing `+theab1~` and the
+matching the-ab component as the candidate. [Package and source manifest](publications/borgbackup-1.4.5.json)
