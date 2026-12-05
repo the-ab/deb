@@ -1,0 +1,21 @@
+Package: borgbackup
+Version: 1.4.5-1+theab2
+Architecture: armhf
+Section: admin
+Priority: optional
+Maintainer: the-ab <the-ab@users.noreply.github.com>
+Installed-Size: 33940
+Depends: ca-certificates, libacl1, libbz2-1.0, libc6 (>= 2.35), libexpat1, libffi8, liblz4-1, liblzma5, libuuid1, libxxhash0, libzstd1, zlib1g
+Recommends: fuse3, openssh-client
+Homepage: https://www.borgbackup.org/
+Description: deduplicating and compressing backup program
+ BorgBackup creates encrypted or unencrypted, compressed and deduplicated
+ backups on local storage and on remote Borg repositories over SSH.
+ .
+ This package uses the the-ab private Python runtime for the supported
+ Debian and Ubuntu releases.
+Filename: pool/borgbackup/borgbackup_1.4.5-1+theab2_armhf.deb
+Size: 7716136
+SHA256: fb122a6cf4a57fed98706965b5aedd7985ac0c06dec1b85dba9845290cfbf631
+SHA512: 320076612c0616ebc576b96d9f13b23c35e59f290de7dce592b2b96b09e056d45e0839b13612df322cd5f6179bba24ce53ba7bae172e38df4e65f1c65c6938d6
+

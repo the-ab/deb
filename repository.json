@@ -31,6 +31,10 @@
     "borgbackup-resolute": [
       "amd64",
       "armhf"
+    ],
+    "borgbackup": [
+      "amd64",
+      "armhf"
     ]
   },
   "public_url": "https://the-ab.github.io/deb/",

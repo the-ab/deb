@@ -30,31 +30,21 @@ Anschließend `sudo apt update` ausführen. Komponente und Architektur passend z
 
 ## BorgBackup
 
-BorgBackup **1.4.5** ist für `amd64` und `armhf` verfügbar. Je System die
-Komponente für die installierte Distribution auswählen.
-
-| Distribution | Komponente |
-| --- | --- |
-| Debian 12 | `borgbackup-bookworm` |
-| Debian 13 | `borgbackup-trixie` |
-| Ubuntu 22.04 LTS | `borgbackup-jammy` |
-| Ubuntu 24.04 LTS | `borgbackup-noble` |
-| Ubuntu 26.04 LTS | `borgbackup-resolute` |
+BorgBackup **1.4.5** ist für `amd64` und `armhf` auf Debian 12 und 13 sowie
+Ubuntu 22.04, 24.04 und 26.04 LTS verfügbar. Auf allen unterstützten Systemen
+gilt dieselbe Komponente `borgbackup`. APT wählt die Architektur automatisch.
 
 Nach Einrichtung des Archivschlüssels die Quelle unter
-`/etc/apt/sources.list.d/the-ab-borgbackup.sources` speichern. Das folgende
-Beispiel gilt für Debian 13 auf `amd64`. Die Komponente aus der Tabelle
-übernehmen und die Ausgabe von `dpkg --print-architecture` als Architektur
-eintragen. Eine früher verwendete zusätzliche BorgBackup-Quelle in APT
-deaktivieren und die normalen Debian- oder Ubuntu-Quellen für Abhängigkeiten
-beibehalten.
+`/etc/apt/sources.list.d/the-ab-borgbackup.sources` speichern. Falls dort bereits
+eine distributionsspezifische BorgBackup-Komponente steht, diesen
+BorgBackup-Eintrag wie unten ersetzen. Die normalen Debian- oder
+Ubuntu-Quellen liefern die Systemabhängigkeiten.
 
 ```text
 Types: deb
 URIs: https://the-ab.github.io/deb/
 Suites: stable
-Components: borgbackup-trixie
-Architectures: amd64
+Components: borgbackup
 Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg
 ```
 
@@ -65,5 +55,8 @@ sudo apt install borgbackup
 borg --version
 ```
 
-In `apt-cache policy` sollte die Version mit `+theab1~` und der passenden
-Komponente als Kandidat erscheinen. [Paket- und Quellmanifest](publications/borgbackup-1.4.5.json)
+In `apt-cache policy` sollte `1.4.5-1+theab2` aus der Komponente `borgbackup`
+als Kandidat erscheinen. Das Paket enthält CPython, OpenSSL und libfuse.
+Für einen Rückwechsel stehen die distributionsspezifischen Pakete zur
+Verfügung. [Paket- und Quellmanifest](publications/borgbackup-1.4.5-portable.json) ·
+[Distributionsspezifische Pakete](publications/borgbackup-1.4.5.json)

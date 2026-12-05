@@ -30,30 +30,21 @@ Run `sudo apt update`. Select the component and architecture for your system. Fo
 
 ## BorgBackup
 
-BorgBackup **1.4.5** is available for `amd64` and `armhf`. Select the component
-for the installed distribution.
-
-| Distribution | Component |
-| --- | --- |
-| Debian 12 | `borgbackup-bookworm` |
-| Debian 13 | `borgbackup-trixie` |
-| Ubuntu 22.04 LTS | `borgbackup-jammy` |
-| Ubuntu 24.04 LTS | `borgbackup-noble` |
-| Ubuntu 26.04 LTS | `borgbackup-resolute` |
+BorgBackup **1.4.5** is available for `amd64` and `armhf` on Debian 12 and 13
+and Ubuntu 22.04, 24.04 and 26.04 LTS. Use the same `borgbackup` component on
+every supported system. APT selects the architecture.
 
 After installing the archive keyring, save the entry below as
-`/etc/apt/sources.list.d/the-ab-borgbackup.sources`. This example is for Debian
-13 on `amd64`. Select the component from the table and set the architecture
-to the output of `dpkg --print-architecture`. Disable any previously configured
-extra BorgBackup source and keep the standard distribution sources enabled
+`/etc/apt/sources.list.d/the-ab-borgbackup.sources`. If this file already
+contains a distribution-specific BorgBackup component, replace its BorgBackup
+entry with the one below. Keep the standard distribution sources enabled
 for dependencies.
 
 ```text
 Types: deb
 URIs: https://the-ab.github.io/deb/
 Suites: stable
-Components: borgbackup-trixie
-Architectures: amd64
+Components: borgbackup
 Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg
 ```
 
@@ -64,5 +55,8 @@ sudo apt install borgbackup
 borg --version
 ```
 
-`apt-cache policy` should show the version containing `+theab1~` and the
-matching the-ab component as the candidate. [Package and source manifest](publications/borgbackup-1.4.5.json)
+`apt-cache policy` should show `1.4.5-1+theab2` from the `borgbackup`
+component. This package includes CPython, OpenSSL and libfuse. The
+distribution-specific builds are still available for rollback.
+[Package and source manifest](publications/borgbackup-1.4.5-portable.json) ·
+[Distribution-specific packages](publications/borgbackup-1.4.5.json)
