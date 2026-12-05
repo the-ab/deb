@@ -57,6 +57,4 @@ borg --version
 
 In `apt-cache policy` sollte `1.4.5-1+theab2` aus der Komponente `borgbackup`
 als Kandidat erscheinen. Das Paket enthält CPython, OpenSSL und libfuse.
-Für einen Rückwechsel stehen die distributionsspezifischen Pakete zur
-Verfügung. [Paket- und Quellmanifest](publications/borgbackup-1.4.5-portable.json) ·
-[Distributionsspezifische Pakete](publications/borgbackup-1.4.5.json)
+[Paket- und Quellmanifest](publications/borgbackup-1.4.5-portable.json)

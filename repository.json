@@ -12,26 +12,6 @@
     "nas-manager": [
       "amd64"
     ],
-    "borgbackup-bookworm": [
-      "amd64",
-      "armhf"
-    ],
-    "borgbackup-trixie": [
-      "amd64",
-      "armhf"
-    ],
-    "borgbackup-jammy": [
-      "amd64",
-      "armhf"
-    ],
-    "borgbackup-noble": [
-      "amd64",
-      "armhf"
-    ],
-    "borgbackup-resolute": [
-      "amd64",
-      "armhf"
-    ],
     "borgbackup": [
       "amd64",
       "armhf"

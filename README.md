@@ -56,7 +56,5 @@ borg --version
 ```
 
 `apt-cache policy` should show `1.4.5-1+theab2` from the `borgbackup`
-component. This package includes CPython, OpenSSL and libfuse. The
-distribution-specific builds are still available for rollback.
-[Package and source manifest](publications/borgbackup-1.4.5-portable.json) ·
-[Distribution-specific packages](publications/borgbackup-1.4.5.json)
+component. This package includes CPython, OpenSSL and libfuse.
+[Package and source manifest](publications/borgbackup-1.4.5-portable.json)
