@@ -24,7 +24,12 @@ Ubuntu 24.04 armhf uses `python3-llfuse` with `libfuse2t64`. Its
 in mounts. The assembly recipe applies the backend workaround to that
 variant.
 
-Run `check-package.sh ARCHIVE_URI PUBLIC_KEYRING upgrade` in each
-target environment against a signed test archive containing both versions.
-Use `fresh` to test a clean installation. Set `CHECK_FUSE=1` in an
-environment that allows access to `/dev/fuse` to verify an actual mount.
+The launcher disables bytecode writes. On install or upgrade, the pre-install
+script removes generated CPython caches in the old portable runtime and in
+the current package's module tree, and prunes empty legacy directories.
+
+Run `check-package.sh ARCHIVE_URI PUBLIC_KEYRING upgrade` against a signed
+test archive for the transition from `theab2`, or use `upgrade-system` for
+the transition from `theab3`. Use `fresh` to test a clean installation.
+Set `CHECK_FUSE=1` in an environment that allows access to `/dev/fuse`
+to verify an actual mount.

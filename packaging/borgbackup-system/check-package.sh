@@ -2,15 +2,16 @@
 set -euo pipefail
 
 if [[ $# != 3 ]]; then
-    echo "Usage: $0 ARCHIVE_URI PUBLIC_KEYRING fresh|upgrade" >&2
+    echo "Usage: $0 ARCHIVE_URI PUBLIC_KEYRING fresh|upgrade|upgrade-system" >&2
     exit 2
 fi
 
 . /etc/os-release
 architecture=$(dpkg --print-architecture)
 mode=$3
-expected=1.4.5-1+theab3
+expected=1.4.5-1+theab4
 prefix=/usr/lib/borgbackup-system
+legacy=/usr/lib/borgbackup-portable
 python=/usr/bin/python3
 export LC_ALL=C.UTF-8 TZ=UTC DEBIAN_FRONTEND=noninteractive
 export BORG_PASSPHRASE='isolated archive test passphrase' BORG_NO_PROGRESS=1
@@ -52,27 +53,54 @@ case "$mode" in
         if [[ $VERSION_CODENAME == noble && $architecture == armhf ]]; then
             apt-get install -y --no-install-recommends python3-pyfuse3
         fi
-        test -x /usr/lib/borgbackup-portable/bin/python3.14
-        borg init --encryption=repokey
-        borg create --compression lz4 ::before fixture
+        test -x "$legacy/bin/python3.14"
+        ;;
+    upgrade-system)
+        old_version=1.4.5-1+theab3
+        apt-get install -y "borgbackup=$old_version"
+        mkdir -p "$legacy/lib/python3.14/zipfile/__pycache__" "$work/outside/__pycache__"
+        printf 'old cache\n' > "$legacy/lib/python3.14/zipfile/__pycache__/__init__.cpython-314.pyc"
+        printf 'keep this file\n' > "$legacy/local-note"
+        printf 'keep this symlink target\n' > "$work/outside/__pycache__/example.cpython-314.pyc"
+        ln -s "$work/outside" "$legacy/linked"
         ;;
     *) echo "Unsupported check mode $mode" >&2; exit 2 ;;
 esac
+if [[ $mode != fresh ]]; then
+    borg init --encryption=repokey
+    borg create --compression lz4 ::before fixture
+    cache_root=$legacy
+    if [[ $mode == upgrade-system ]]; then
+        cache_root=$prefix
+    fi
+    test -n "$(find "$cache_root" -type f -path '*/__pycache__/*' -name '*.pyc' -print -quit)"
+fi
 policy=$(apt-cache policy borgbackup)
 printf '%s\n' "$policy"
 grep -Fq "Candidate: $expected" <<< "$policy"
-apt-get install -y borgbackup
+apt-get install -y borgbackup 2>&1 | tee upgrade.log
+if grep -Eq 'unable to delete old directory.*/usr/lib/borgbackup-portable' upgrade.log; then
+    exit 1
+fi
 apt-get check
 test "$(dpkg-query -W -f='${Architecture}' borgbackup)" = "$architecture"
 test "$(borg --version)" = 'borg 1.4.5'
 test "$(borgbackup --version | awk '{print $NF}')" = 1.4.5
 test "$(borgfs --version | awk '{print $NF}')" = 1.4.5
 test "$(dpkg-query -W -f='${Version}' borgbackup)" = "$expected"
-test "$(head -n 1 /usr/bin/borg)" = '#!/usr/bin/python3 -I'
-test ! -x /usr/lib/borgbackup-portable/bin/python3.14
+test "$(head -n 1 /usr/bin/borg)" = '#!/usr/bin/python3 -IB'
+if [[ $mode == upgrade-system ]]; then
+    test "$(cat "$legacy/local-note")" = 'keep this file'
+    test "$(readlink "$legacy/linked")" = "$work/outside"
+    test "$(cat "$work/outside/__pycache__/example.cpython-314.pyc")" = 'keep this symlink target'
+    test ! -e "$legacy/lib"
+else
+    test ! -e "$legacy"
+fi
 test -s "$prefix/$VERSION_CODENAME/borg/paperkey.html"
+test -z "$(find "$prefix" -type f -path '*/__pycache__/*' -name '*.pyc' -print -quit)"
 
-"$python" -I - "$prefix/$VERSION_CODENAME" <<'PYTHON'
+"$python" -IB - "$prefix/$VERSION_CODENAME" <<'PYTHON'
 import os
 import platform
 import ssl
@@ -109,7 +137,7 @@ for library in ("libcrypto.so.3", fuse_library):
 print("System Python", sys.version.split()[0], ssl.OPENSSL_VERSION, fuse_binding.__file__)
 PYTHON
 if [[ $VERSION_CODENAME == noble && $architecture == armhf && $mode == upgrade ]]; then
-    BORG_FUSE_IMPL=pyfuse3 "$python" -I - "$prefix/$VERSION_CODENAME" <<'PYTHON'
+    BORG_FUSE_IMPL=pyfuse3 "$python" -IB - "$prefix/$VERSION_CODENAME" <<'PYTHON'
 import sys
 
 sys.path.insert(0, sys.argv[1])
@@ -160,5 +188,7 @@ if [[ ${CHECK_FUSE:-0} == 1 ]]; then
     mount_pid=
     printf 'FUSE PASS %s/%s\n' "$VERSION_CODENAME" "$architecture"
 fi
+test -z "$(find "$prefix" -type f -path '*/__pycache__/*' -name '*.pyc' -print -quit)"
+printf 'CACHE PASS %s/%s %s\n' "$VERSION_CODENAME" "$architecture" "$mode"
 printf 'PASS %s/%s: %s -> %s; verified encrypted restore\n' \
     "$VERSION_CODENAME" "$architecture" "$old_version" "$expected"

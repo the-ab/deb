@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 
-VERSION = "1.4.5-1+theab3"
+VERSION = "1.4.5-1+theab4"
 SUITES = {"bookworm": "311", "trixie": "313", "jammy": "310", "noble": "312", "resolute": "314"}
 RECIPE = Path(__file__).resolve().parent
 REQUIRED = {
@@ -55,7 +55,7 @@ def add_native(archive, suite, arch, package, scratch):
 
 
 def build(arch, inputs, output):
-    os.environ.setdefault("SOURCE_DATE_EPOCH", "1796544000")
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "1796551200")
     files = f"borgbackup_{VERSION}_{arch}"
     with tempfile.TemporaryDirectory() as temporary:
         work = Path(temporary)
@@ -71,12 +71,17 @@ def build(arch, inputs, output):
 
         shutil.copyfile(RECIPE / "borg-launcher", binary / "borg")
         (binary / "borg").chmod(0o755)
+        shutil.copyfile(RECIPE / "preinst", control / "preinst")
+        (control / "preinst").chmod(0o755)
         (binary / "borgbackup").symlink_to("borg")
         (binary / "borgfs").symlink_to("borg")
         doc = package / "usr/share/doc/borgbackup"
         (doc / "changelog.Debian.gz").write_bytes(gzip.compress(
             (
                 f"borgbackup ({VERSION}) stable; urgency=medium\n\n"
+                "  * Clean Python bytecode caches on upgrade and prevent Borg from writing new ones.\n\n"
+                " -- the-ab <the-ab@users.noreply.github.com>  Sun, 06 Dec 2026 10:00:00 +0000\n\n"
+                "borgbackup (1.4.5-1+theab3) stable; urgency=medium\n\n"
                 "  * Use the system Python, OpenSSL and FUSE for each target distribution.\n\n"
                 " -- the-ab <the-ab@users.noreply.github.com>  Sun, 06 Dec 2026 08:00:00 +0000\n"
             ).encode(),

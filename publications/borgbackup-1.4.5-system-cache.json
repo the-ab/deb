@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "upstream_version": "1.4.5",
+  "binary_version": "1.4.5-1+theab4",
+  "suite": "stable",
+  "component": "borgbackup",
+  "build_recipe": "packaging/borgbackup-system/",
+  "native_input_provenance": "publications/borgbackup-1.4.5-system.json",
+  "build_environment": {
+    "host": "AM4",
+    "armhf_emulation": "QEMU user mode"
+  },
+  "changes": [
+    "Remove obsolete Python bytecode before unpacking.",
+    "Disable Borg's bytecode writes with the system Python launcher."
+  ],
+  "packages": {
+    "amd64": {
+      "path": "pool/borgbackup/borgbackup_1.4.5-1+theab4_amd64.deb",
+      "bytes": 2276440,
+      "sha256": "23661a7c131c1247937c6ed74edac5b4d4bb057869782a16bf67ef6c694dd849",
+      "checks": [
+        {
+          "suite": "jammy",
+          "upgraded_from": "1.4.5-1+theab2",
+          "cache_cleanup_and_bytecode_free_runtime": true,
+          "encrypted_backup_and_restore": true,
+          "fuse_mount_and_read": true
+        },
+        {
+          "suite": "trixie",
+          "upgraded_from": "1.4.5-1+theab3",
+          "cache_cleanup_and_bytecode_free_runtime": true,
+          "encrypted_backup_and_restore": true,
+          "fuse_mount_and_read": true
+        },
+        {
+          "suite": "bookworm",
+          "upgraded_from": null,
+          "cache_cleanup_and_bytecode_free_runtime": true,
+          "encrypted_backup_and_restore": true,
+          "fuse_mount_and_read": true
+        }
+      ]
+    },
+    "armhf": {
+      "path": "pool/borgbackup/borgbackup_1.4.5-1+theab4_armhf.deb",
+      "bytes": 1995632,
+      "sha256": "236fd1d4e98ee0f76e26d0e2ce734200e6a173db9ffb16ccb930586cb7f5f151",
+      "checks": [
+        {
+          "suite": "resolute",
+          "upgraded_from": "1.4.5-1+theab2",
+          "cache_cleanup_and_bytecode_free_runtime": true,
+          "encrypted_backup_and_restore": true,
+          "fuse_mount_and_read": true
+        },
+        {
+          "suite": "noble",
+          "upgraded_from": "1.4.5-1+theab3",
+          "cache_cleanup_and_bytecode_free_runtime": true,
+          "encrypted_backup_and_restore": true,
+          "fuse_mount_and_read": true
+        },
+        {
+          "suite": "bookworm",
+          "upgraded_from": null,
+          "cache_cleanup_and_bytecode_free_runtime": true,
+          "encrypted_backup_and_restore": true,
+          "fuse_mount_and_read": true
+        }
+      ]
+    }
+  }
+}

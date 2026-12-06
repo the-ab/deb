@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+remove_bytecode() {
+    directory=$1
+    if [ ! -d "$directory" ] || [ -L "$directory" ]; then
+        return 0
+    fi
+
+    # CPython writes these files on import, outside dpkg's file list.
+    if ! find -P "$directory" -xdev -ignore_readdir_race -depth -regextype posix-extended \
+            \( -type f -regex '.*/__pycache__/[^/]+\.cpython-[0-9]+(\.opt-[0-9]+)?\.pyc' \
+            -o -type d -name __pycache__ -empty \) -delete; then
+        printf 'borgbackup: could not fully clean Python caches under %s\n' "$directory" >&2
+    fi
+}
+
+case "${1-}" in
+    install|upgrade)
+        legacy=/usr/lib/borgbackup-portable
+        remove_bytecode "$legacy"
+        remove_bytecode /usr/lib/borgbackup-system
+
+        # A previous upgrade may have left the entire legacy directory tree.
+        if [ -d "$legacy" ] && [ ! -L "$legacy" ]; then
+            if ! find -P "$legacy" -xdev -ignore_readdir_race -depth -type d -empty -delete; then
+                printf 'borgbackup: could not fully remove empty folders under %s\n' "$legacy" >&2
+            fi
+        fi
+        ;;
+esac

@@ -55,9 +55,10 @@ sudo apt install borgbackup
 borg --version
 ```
 
-In `apt-cache policy` sollte `1.4.5-1+theab3` aus der Komponente `borgbackup`
+In `apt-cache policy` sollte `1.4.5-1+theab4` aus der Komponente `borgbackup`
 als Kandidat erscheinen. Borg nutzt Python und OpenSSL vom System. Die
 empfohlenen Systempakete stellen FUSE für `borg mount` bereit. Auf Ubuntu
 24.04 armhf verwendet Borg `python3-llfuse`. Updates für diese
 Abhängigkeiten kommen über die APT-Quellen der Distribution.
-[Paket- und Quellmanifest](publications/borgbackup-1.4.5-system.json)
+Beim Paketupgrade werden Python-Bytecode-Caches der Vorgängerversionen bereinigt.
+[Paket- und Quellmanifest](publications/borgbackup-1.4.5-system-cache.json)
