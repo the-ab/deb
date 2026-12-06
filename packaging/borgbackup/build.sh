@@ -18,7 +18,11 @@ export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_BORGBACKUP=1.4.5
 . /etc/os-release
 architecture=$(dpkg --print-architecture)
 case "$VERSION_CODENAME:$architecture" in
-    bookworm:amd64|bookworm:armhf|trixie:amd64|trixie:armhf|jammy:amd64|jammy:armhf|noble:amd64|noble:armhf|resolute:amd64|resolute:armhf) ;;
+    bookworm:amd64|bookworm:armhf|bookworm:arm64|bookworm:i386|\
+    trixie:amd64|trixie:armhf|trixie:arm64|trixie:i386|\
+    jammy:amd64|jammy:armhf|jammy:arm64|\
+    noble:amd64|noble:armhf|noble:arm64|\
+    resolute:amd64|resolute:armhf|resolute:arm64) ;;
     *) echo "Unsupported build target $VERSION_CODENAME:$architecture" >&2; exit 2 ;;
 esac
 version="1.4.5-1+theab1~$VERSION_CODENAME"

@@ -1,0 +1,21 @@
+Package: borgbackup
+Version: 1.4.5-1+theab4
+Architecture: arm64
+Section: admin
+Priority: optional
+Maintainer: the-ab <the-ab@users.noreply.github.com>
+Installed-Size: 17988
+Depends: python3 (>= 3.10~), python3 (<< 3.15~), python3-msgpack (>= 1.0.3), python3-packaging, libc6 (>= 2.35), libacl1, liblz4-1, libssl3t64 | libssl3, libxxhash0, libzstd1
+Recommends: fuse3, python3-pyfuse3, openssh-client
+Homepage: https://www.borgbackup.org/
+Description: deduplicating and compressing backup program
+ BorgBackup creates encrypted or unencrypted, compressed and deduplicated
+ backups on local storage and on remote Borg repositories over SSH.
+ .
+ This package uses the system runtime on Debian 12 and 13 and on
+ Ubuntu 22.04, 24.04 and 26.04 LTS.
+Filename: pool/borgbackup/borgbackup_1.4.5-1+theab4_arm64.deb
+Size: 1984284
+SHA256: 7f01facd78cf20e9dbb21b60a8f4865e63251699d51d3b3b1ed4073474035fdd
+SHA512: c613bdd636e28bbcb2089a979f872540693c732080f0ae4ec08a6f9d75753ab090056ec92807d43656c998cf20a30e22a7f283a110e8aad2700af41681881f9d
+

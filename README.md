@@ -30,9 +30,11 @@ Run `sudo apt update`. Select the component and architecture for your system. Fo
 
 ## BorgBackup
 
-BorgBackup **1.4.5** is available for `amd64` and `armhf` on Debian 12 and 13
-and Ubuntu 22.04, 24.04 and 26.04 LTS. Use the same `borgbackup` component on
-every supported system. APT selects the architecture.
+BorgBackup **1.4.5** is available for `amd64`, `armhf` and `arm64` on
+Debian 12 and 13 and Ubuntu 22.04, 24.04 and 26.04 LTS. The `i386` package
+supports Debian 12 and Debian 13's 32-bit userspace, such as a chroot on
+an `amd64` host. Use the same `borgbackup` component on every supported
+system. APT selects the architecture.
 
 After installing the archive keyring, save the entry below as
 `/etc/apt/sources.list.d/the-ab-borgbackup.sources`. If this file already
@@ -60,4 +62,5 @@ component. Borg uses the system Python and OpenSSL. The recommended system
 packages provide FUSE for `borg mount`, with `python3-llfuse` on Ubuntu
 24.04 armhf. The distribution's APT sources provide runtime updates.
 Package upgrades clean Python bytecode caches from the previous packages.
-[Package and source manifest](publications/borgbackup-1.4.5-system-cache.json)
+[Package and source manifest for amd64 and armhf](publications/borgbackup-1.4.5-system-cache.json)
+· [Package and source manifest for arm64 and i386](publications/borgbackup-1.4.5-extra-arches.json)

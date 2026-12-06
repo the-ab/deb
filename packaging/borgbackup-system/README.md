@@ -1,20 +1,25 @@
 # BorgBackup with the distribution runtime
 
-The `stable borgbackup` component has one package for `amd64` and one for
-`armhf`. Each includes native Borg modules for Debian Bookworm and Trixie
-and Ubuntu Jammy, Noble and Resolute. The launcher selects the build using
-the distribution ID and codename and checks the system Python ABI before
-loading it. This also covers the two `armhf` time ABIs.
+The `stable borgbackup` component has one package per architecture.
+The `amd64`, `armhf` and `arm64` packages include native Borg modules for
+Debian Bookworm and Trixie and Ubuntu Jammy, Noble and Resolute. The
+`i386` package includes the Debian builds and limits its Python dependency
+to the releases' system ABIs. The launcher selects the build using the
+distribution ID and codename and checks its Python ABI before loading it.
+This also covers the two `armhf` time ABIs.
 
 Build the native inputs in their corresponding distribution environments
 using [the native recipe](../borgbackup/). Keep the resulting packages
-from all five environments in the same directory, then assemble the
+for the supported distributions in the same directory, then assemble the
 published packages on the build host with Python 3.11 or newer,
 `dpkg-deb` and `patch`.
+For container builds, use `linux/arm64` for `arm64` and `linux/386` for `i386`.
 
 ```sh
 python3 packaging/borgbackup-system/build-combined.py amd64 native packages
 python3 packaging/borgbackup-system/build-combined.py armhf native packages
+python3 packaging/borgbackup-system/build-combined.py arm64 native packages
+python3 packaging/borgbackup-system/build-combined.py i386 native packages
 ```
 
 APT pulls Python, OpenSSL and the other runtime libraries from the enabled

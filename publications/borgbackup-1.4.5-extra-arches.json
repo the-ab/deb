@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "upstream_version": "1.4.5",
+  "binary_version": "1.4.5-1+theab4",
+  "suite": "stable",
+  "component": "borgbackup",
+  "build_recipe": "packaging/borgbackup-system/",
+  "native_recipe": "packaging/borgbackup/",
+  "source_directory": "sources/borgbackup/1.4.5/",
+  "existing_architectures": {
+    "manifest": "publications/borgbackup-1.4.5-system-cache.json",
+    "packages": [
+      "amd64",
+      "armhf"
+    ],
+    "byte_identical_after_reassembly": true
+  },
+  "build_environment": {
+    "host": "AM4",
+    "arm64_emulation": "QEMU user mode",
+    "i386": "Linux IA32 compatibility"
+  },
+  "multiarch_check": {
+    "distribution": "Ubuntu 24.04 amd64",
+    "foreign_architecture": "i386",
+    "unqualified_install_selects": "amd64"
+  },
+  "packages": {
+    "arm64": {
+      "path": "pool/borgbackup/borgbackup_1.4.5-1+theab4_arm64.deb",
+      "bytes": 1984284,
+      "sha256": "7f01facd78cf20e9dbb21b60a8f4865e63251699d51d3b3b1ed4073474035fdd",
+      "variants": [
+        {
+          "suite": "bookworm",
+          "python_abi": "311",
+          "native_sha256": "4c3f5a123a2827f050dbe3a938ea3da9e73aad15d89e15566121bc6bccd0023f",
+          "native_dependencies": "python3 (<< 3.12), python3 (>= 3.11~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.2)",
+          "build_image": "debian:bookworm-slim@sha256:2c7d65beae867ab7d97e2dac88cd42dc17224fe1bc8e763c350bc2ce34962a1f",
+          "checks": {
+            "signed_apt_install": true,
+            "encrypted_backup_and_restore": true,
+            "fuse_mount_and_read": true,
+            "system_python_and_library_mapping": "System Python 3.11.2 OpenSSL 3.0.22 25 Aug 2026 /usr/lib/python3/dist-packages/pyfuse3.cpython-311-aarch64-linux-gnu.so"
+          }
+        },
+        {
+          "suite": "trixie",
+          "python_abi": "313",
+          "native_sha256": "149835261b9f444c6f6dcba4366b03779138ccd81a57c8959ea37f91cef87196",
+          "native_dependencies": "python3 (<< 3.14), python3 (>= 3.13~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "debian:trixie-slim@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b",
+          "checks": {
+            "signed_apt_install": true,
+            "encrypted_backup_and_restore": true,
+            "fuse_mount_and_read": true,
+            "system_python_and_library_mapping": "System Python 3.13.5 OpenSSL 3.5.10 1 Dec 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-313-aarch64-linux-gnu.so"
+          }
+        },
+        {
+          "suite": "jammy",
+          "python_abi": "310",
+          "native_sha256": "2cac360d88e0bf9fe3b8a1d711f1b2d96bfba153d12c4bb6d1769e9590b0355d",
+          "native_dependencies": "python3 (<< 3.11), python3 (>= 3.10~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.17), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0~~alpha1), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.4.0)",
+          "build_image": "ubuntu:jammy@sha256:2926e8e6ef0b816e19849e33ccc728c72b921a428286e6595d52fa92c5716626",
+          "checks": {
+            "signed_apt_install": true,
+            "encrypted_backup_and_restore": true,
+            "fuse_mount_and_read": true,
+            "system_python_and_library_mapping": "System Python 3.10.12 OpenSSL 3.0.2 15 Mar 2022 /usr/lib/python3/dist-packages/pyfuse3.cpython-310-aarch64-linux-gnu.so"
+          }
+        },
+        {
+          "suite": "noble",
+          "python_abi": "312",
+          "native_sha256": "b333869be09d163ff992826c6bc20584a975828e06e583de5701a55cf2bde99f",
+          "native_dependencies": "python3 (<< 3.13), python3 (>= 3.12~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "ubuntu:noble@sha256:0441d7a15b4d567b3e581c598cea45bd2f38cb2834c3b706550c8bebf075064f",
+          "checks": {
+            "signed_apt_install": true,
+            "encrypted_backup_and_restore": true,
+            "fuse_mount_and_read": true,
+            "system_python_and_library_mapping": "System Python 3.12.3 OpenSSL 3.0.13 30 Jan 2024 /usr/lib/python3/dist-packages/pyfuse3.cpython-312-aarch64-linux-gnu.so"
+          }
+        },
+        {
+          "suite": "resolute",
+          "python_abi": "314",
+          "native_sha256": "c1e18ea935a3ea820a0f09d2a7109eb186ccc21b384015ec56b71817ac718a8f",
+          "native_dependencies": "python3 (<< 3.15), python3 (>= 3.14~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "ubuntu:resolute@sha256:342e1ed93443c2aa3cc044a6aea80973526c163f0944115564890a18de7d2ace",
+          "checks": {
+            "signed_apt_install": true,
+            "encrypted_backup_and_restore": true,
+            "fuse_mount_and_read": true,
+            "system_python_and_library_mapping": "System Python 3.14.4 OpenSSL 3.5.5 27 Jan 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-314-aarch64-linux-gnu.so"
+          }
+        }
+      ]
+    },
+    "i386": {
+      "path": "pool/borgbackup/borgbackup_1.4.5-1+theab4_i386.deb",
+      "bytes": 1235796,
+      "sha256": "032a86b5ce6545c5073f8f0d9eef267ce3e8b4016d15082dc16a7ca39cdd8f1c",
+      "variants": [
+        {
+          "suite": "bookworm",
+          "python_abi": "311",
+          "native_sha256": "53e737bad492ffcdc3467ddbe02356c6826435c96445a228e484fa23294eaa5a",
+          "native_dependencies": "python3 (<< 3.12), python3 (>= 3.11~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.2)",
+          "build_image": "debian:bookworm-slim@sha256:51fba894e57b9f1da8bd868f38c8bb3fd340a04cd0b3f8fefcbcefc9268f651e",
+          "checks": {
+            "signed_apt_install": true,
+            "encrypted_backup_and_restore": true,
+            "fuse_mount_and_read": true,
+            "system_python_and_library_mapping": "System Python 3.11.2 OpenSSL 3.0.22 25 Aug 2026 /usr/lib/python3/dist-packages/pyfuse3.cpython-311-i386-linux-gnu.so"
+          }
+        },
+        {
+          "suite": "trixie",
+          "python_abi": "313",
+          "native_sha256": "7d6112b471f35656e207b9468753124efabb5ef3dee6c3e721f9dfc0646d47db",
+          "native_dependencies": "python3 (<< 3.14), python3 (>= 3.13~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "debian:trixie-slim@sha256:9f05730e97d2da57ce34a42f7c410db6bcb7b4823675d8452cbfc4eaca80c30a",
+          "checks": {
+            "signed_apt_install": true,
+            "encrypted_backup_and_restore": true,
+            "fuse_mount_and_read": true,
+            "system_python_and_library_mapping": "System Python 3.13.5 OpenSSL 3.5.10 1 Dec 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-313-i386-linux-gnu.so"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble the five native Borg builds for one package architecture."""
+"""Assemble the supported native Borg builds for one package architecture."""
 
 import argparse
 import gzip
@@ -15,6 +15,7 @@ from pathlib import Path
 
 VERSION = "1.4.5-1+theab4"
 SUITES = {"bookworm": "311", "trixie": "313", "jammy": "310", "noble": "312", "resolute": "314"}
+ARCHITECTURES = ("amd64", "armhf", "arm64", "i386")
 RECIPE = Path(__file__).resolve().parent
 REQUIRED = {
     "python3", "python3-msgpack", "python3-packaging", "libc6", "libacl1", "liblz4-1",
@@ -65,7 +66,8 @@ def build(arch, inputs, output):
         binary.mkdir(parents=True)
         control.mkdir()
         variants = []
-        for suite in SUITES:
+        suites = ("bookworm", "trixie") if arch == "i386" else SUITES
+        for suite in suites:
             archive = inputs / f"borgbackup_1.4.5-1+theab1~{suite}_{arch}.deb"
             variants.append(add_native(archive, suite, arch, package, work))
 
@@ -91,8 +93,17 @@ def build(arch, inputs, output):
         installed_size = subprocess.check_output(["du", "-sk", package], text=True).split()[0]
         # All supported distributions provide these libraries. The system's
         # native pyfuse3 module carries its own libfuse dependency.
+        python_dependency = "python3 (>= 3.10~), python3 (<< 3.15~)"
+        support = " This package uses the system runtime on Debian 12 and 13 and on\n Ubuntu 22.04, 24.04 and 26.04 LTS."
+        if arch == "i386":
+            # Only the Debian variants are shipped, with Python 3.11 and 3.13 respectively.
+            python_dependency = (
+                "python3 (>= 3.11~), python3 (<< 3.12~) | python3 (>= 3.13~), "
+                "python3 (<< 3.14~)"
+            )
+            support = " This i386 package uses the system runtime in Debian 12 and Debian 13 userlands."
         dependencies = (
-            "python3 (>= 3.10~), python3 (<< 3.15~), python3-msgpack (>= 1.0.3), "
+            f"{python_dependency}, python3-msgpack (>= 1.0.3), "
             "python3-packaging, libc6 (>= 2.35), libacl1, liblz4-1, "
             "libssl3t64 | libssl3, libxxhash0, libzstd1"
         )
@@ -114,8 +125,7 @@ Description: deduplicating and compressing backup program
  BorgBackup creates encrypted or unencrypted, compressed and deduplicated
  backups on local storage and on remote Borg repositories over SSH.
  .
- This package uses the system runtime on Debian 12 and 13 and on
- Ubuntu 22.04, 24.04 and 26.04 LTS.
+{support}
 """)
         hashes = []
         for path in sorted((package / "usr").rglob("*")):
@@ -134,7 +144,7 @@ Description: deduplicating and compressing backup program
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("architecture", choices=("amd64", "armhf"))
+    parser.add_argument("architecture", choices=ARCHITECTURES)
     parser.add_argument("native_packages", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
