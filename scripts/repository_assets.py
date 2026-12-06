@@ -199,7 +199,7 @@ def assemble(root, site):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
     for name in (".nojekyll", "the-ab-archive-keyring.gpg", "repository.json", "KEYRING.json", MANIFEST,
-                 "README.md", "README.de.md", "LICENSE"):
+                 "index.html", "README.md", "README.de.md", "LICENSE"):
         source = root / name
         require(source.is_file() and not source.is_symlink(), "missing public site file: " + name)
         shutil.copyfile(source, site / name)

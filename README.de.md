@@ -65,3 +65,5 @@ Abhängigkeiten kommen über die APT-Quellen der Distribution.
 Beim Paketupgrade werden Python-Bytecode-Caches der Vorgängerversionen bereinigt.
 [Paket- und Quellmanifest für amd64 und armhf](publications/borgbackup-1.4.5-system-cache.json)
 · [Paket- und Quellmanifest für arm64 und i386](publications/borgbackup-1.4.5-extra-arches.json)
+
+In der Git-Historie liegen das [erste distributionsspezifische Manifest](https://github.com/the-ab/deb/blob/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/publications/borgbackup-1.4.5.json), das [Manifest der portablen Variante](https://github.com/the-ab/deb/blob/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/publications/borgbackup-1.4.5-portable.json) sowie ihre [Build-Anleitung](https://github.com/the-ab/deb/tree/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/packaging/borgbackup-portable) und [Quellarchive](https://github.com/the-ab/deb/tree/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/sources/borgbackup-portable).

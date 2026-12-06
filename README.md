@@ -64,3 +64,5 @@ packages provide FUSE for `borg mount`, with `python3-llfuse` on Ubuntu
 Package upgrades clean Python bytecode caches from the previous packages.
 [Package and source manifest for amd64 and armhf](publications/borgbackup-1.4.5-system-cache.json)
 · [Package and source manifest for arm64 and i386](publications/borgbackup-1.4.5-extra-arches.json)
+
+Git history contains the [first distribution-specific manifest](https://github.com/the-ab/deb/blob/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/publications/borgbackup-1.4.5.json), the [portable release manifest](https://github.com/the-ab/deb/blob/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/publications/borgbackup-1.4.5-portable.json), its [build recipe](https://github.com/the-ab/deb/tree/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/packaging/borgbackup-portable) and [source archives](https://github.com/the-ab/deb/tree/99ec6b9f2606f5d00543f5901aee12c7dfa87b96/sources/borgbackup-portable).

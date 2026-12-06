@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("repository_assets", Path(__file__).parents[1] / "scripts/repository_assets.py")
 assets = importlib.util.module_from_spec(spec)
@@ -32,6 +33,18 @@ class ReleaseAssets(unittest.TestCase):
         catalogue = self.catalogue(self.row)
         assets.pool_admission(self.root, self.path, catalogue)
         self.assertEqual(assets.fetch(self.root), catalogue)
+
+    def test_assembly_includes_homepage(self):
+        self.catalogue(self.row)
+        for name in (".nojekyll", "the-ab-archive-keyring.gpg", "repository.json", "KEYRING.json",
+                     "README.md", "README.de.md", "LICENSE"):
+            (self.root / name).touch()
+        homepage = b"<!doctype html><title>APT repository</title>"
+        (self.root / "index.html").write_bytes(homepage)
+        with tempfile.TemporaryDirectory() as output, patch.object(assets, "verify_site", return_value=0):
+            site = Path(output) / "site"
+            assets.assemble(self.root, site)
+            self.assertEqual((site / "index.html").read_bytes(), homepage)
 
     def test_tracked_external_payload_refused(self):
         subprocess.run(["git", "-C", self.root, "add", self.row["path"]], check=True)
