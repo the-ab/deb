@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "upstream_version": "1.4.5",
+  "binary_version": "1.4.5-1+theab3",
+  "suite": "stable",
+  "component": "borgbackup",
+  "build_recipe": "packaging/borgbackup-system/",
+  "native_recipe": "packaging/borgbackup/",
+  "source_directory": "sources/borgbackup/1.4.5/",
+  "build_environment": {
+    "host": "AM4",
+    "armhf_emulation": "QEMU user mode"
+  },
+  "packages": {
+    "amd64": {
+      "path": "pool/borgbackup/borgbackup_1.4.5-1+theab3_amd64.deb",
+      "bytes": 2276144,
+      "sha256": "a453cae4da130d6307c55800b6c696f76e63476db2a28f56e98105363ef39955",
+      "variants": [
+        {
+          "suite": "bookworm",
+          "python_abi": "311",
+          "native_sha256": "e5800fff8a0294939791773c3862a8710fcb8a97b5163bfdd62519d47d32a5e0",
+          "native_dependencies": "python3 (<< 3.12), python3 (>= 3.11~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.2)",
+          "build_image": "debian:bookworm-slim@sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.11.2 OpenSSL 3.0.22 25 Aug 2026 /usr/lib/python3/dist-packages/pyfuse3.cpython-311-x86_64-linux-gnu.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "trixie",
+          "python_abi": "313",
+          "native_sha256": "1fe5061190462470feceb85b501444b226a6bbb45b7aa94d6d03ec129b8c8a88",
+          "native_dependencies": "python3 (<< 3.14), python3 (>= 3.13~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "debian:trixie-slim@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.13.5 OpenSSL 3.5.10 1 Dec 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-313-x86_64-linux-gnu.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "jammy",
+          "python_abi": "310",
+          "native_sha256": "ac0d24d56f9c998dfa59fdd285c2b1596b5bc936f0fff9d58f9170d896ece075",
+          "native_dependencies": "python3 (<< 3.11), python3 (>= 3.10~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.14), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0~~alpha1), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.4.0)",
+          "build_image": "ubuntu:jammy@sha256:b682e31336cc8e0a73ed91ab32b7a95e32591c5ff09994490a20accf9b3600f9",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.10.12 OpenSSL 3.0.2 15 Mar 2022 /usr/lib/python3/dist-packages/pyfuse3.cpython-310-x86_64-linux-gnu.so",
+              "fuse_mount_and_read": true
+            },
+            "fresh": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.10.12 OpenSSL 3.0.2 15 Mar 2022 /usr/lib/python3/dist-packages/pyfuse3.cpython-310-x86_64-linux-gnu.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "noble",
+          "python_abi": "312",
+          "native_sha256": "43bb9612000badc58df8d8b393d9f2efcdb7b29d81d910f10e0a0d7a41856fb9",
+          "native_dependencies": "python3 (<< 3.13), python3 (>= 3.12~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "ubuntu:noble@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.12.3 OpenSSL 3.0.13 30 Jan 2024 /usr/lib/python3/dist-packages/pyfuse3.cpython-312-x86_64-linux-gnu.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "resolute",
+          "python_abi": "314",
+          "native_sha256": "237203fec0290fb390c19850d996b6cd4c6761e53c12fcab99ecacf8d8595042",
+          "native_dependencies": "python3 (<< 3.15), python3 (>= 3.14~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "ubuntu:resolute@sha256:59ece4bf6b7ecc5850550e13c2703fd252715fa4b0108bddb402651f68274c4c",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.14.4 OpenSSL 3.5.5 27 Jan 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-314-x86_64-linux-gnu.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        }
+      ]
+    },
+    "armhf": {
+      "path": "pool/borgbackup/borgbackup_1.4.5-1+theab3_armhf.deb",
+      "bytes": 1994564,
+      "sha256": "9d499a7a096cc7f522aa3ed023acd40f92df4987f266a2ccd4e0c93e807fb5af",
+      "variants": [
+        {
+          "suite": "bookworm",
+          "python_abi": "311",
+          "native_sha256": "e9e459d12ab6ddc6866554e8f281ae48b709bec4d673a8848ecfbc9043a554dc",
+          "native_dependencies": "python3 (<< 3.12), python3 (>= 3.11~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.2)",
+          "build_image": "debian:bookworm-slim@sha256:78067cfdbc3b256d08fa2493ee593ef3463303158fdbc70f937b689e54a1071f",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.11.2 OpenSSL 3.0.22 25 Aug 2026 /usr/lib/python3/dist-packages/pyfuse3.cpython-311-arm-linux-gnueabihf.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "trixie",
+          "python_abi": "313",
+          "native_sha256": "acf494a754f5c7bb6460d4751f774895f7b004d86f355692b25614ed9e1aeb34",
+          "native_dependencies": "python3 (<< 3.14), python3 (>= 3.13~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "debian:trixie-slim@sha256:48eaa9c0eb1539be4b068b8239f1c938bd929066f4a7e62f912357f8bd4e915b",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.13.5 OpenSSL 3.5.10 1 Dec 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-313-arm-linux-gnueabihf.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "jammy",
+          "python_abi": "310",
+          "native_sha256": "f7b13626077e30853eb49c31463191d0a08ebe14723be2f3ddf8ba92ccc68f7a",
+          "native_dependencies": "python3 (<< 3.11), python3 (>= 3.10~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.4), liblz4-1 (>= 0.0~r130), libssl3 (>= 3.0.0~~alpha1), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.4.0)",
+          "build_image": "ubuntu:jammy@sha256:546e0b280e2c877565361c877263710921978f31fd0769d9a99d0af1792d4f82",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.10.12 OpenSSL 3.0.2 15 Mar 2022 /usr/lib/python3/dist-packages/pyfuse3.cpython-310-arm-linux-gnueabihf.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "noble",
+          "python_abi": "312",
+          "native_sha256": "6aa88d180944914377bdf7548c8096ad102b9957684193c2176f4ec8e8fa8a48",
+          "native_dependencies": "python3 (<< 3.13), python3 (>= 3.12~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "ubuntu:noble@sha256:f74dab504a3d08c7697fd2bf1eac84b09c19c5907ac1127647171c47a4b8bfc2",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.12.3 OpenSSL 3.0.13 30 Jan 2024 /usr/lib/python3/dist-packages/llfuse.cpython-312-arm-linux-gnueabihf.so",
+              "fuse_mount_and_read": true
+            },
+            "fresh": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.12.3 OpenSSL 3.0.13 30 Jan 2024 /usr/lib/python3/dist-packages/llfuse.cpython-312-arm-linux-gnueabihf.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        },
+        {
+          "suite": "resolute",
+          "python_abi": "314",
+          "native_sha256": "04ee382b6c3a905b70b07354be804454fcde7eb8555f113972c29ffc5fa02685",
+          "native_dependencies": "python3 (<< 3.15), python3 (>= 3.14~), python3-msgpack, python3-packaging, python3:any, libacl1 (>= 2.2.51), libc6 (>= 2.34), liblz4-1 (>= 0.0~r130), libssl3t64 (>= 3.0.0), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5)",
+          "build_image": "ubuntu:resolute@sha256:6d35431a23b103bf7aa2ff7c6da0291e4a3d622c575ab24a08b7620dcd5a8012",
+          "checks": {
+            "upgrade": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.14.4 OpenSSL 3.5.5 27 Jan 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-314-arm-linux-gnueabihf.so",
+              "fuse_mount_and_read": true
+            },
+            "fresh": {
+              "encrypted_backup_and_restore": true,
+              "system_python_and_library_mapping": "System Python 3.14.4 OpenSSL 3.5.5 27 Jan 2026 /usr/lib/python3/dist-packages/pyfuse3/__init__.cpython-314-arm-linux-gnueabihf.so",
+              "fuse_mount_and_read": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

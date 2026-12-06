@@ -1,0 +1,18 @@
+--- fuse_impl.py
++++ fuse_impl.py
+@@ -5,5 +5,7 @@
+ import os
+ 
+-BORG_FUSE_IMPL = os.environ.get('BORG_FUSE_IMPL', 'pyfuse3,llfuse')
++# Ubuntu 24.04's armhf pyfuse3 3.3.0 reports incorrect sizes and times
++# with the system libfuse3. Prefer Ubuntu's llfuse with libfuse2t64.
++BORG_FUSE_IMPL = os.environ.get('BORG_FUSE_IMPL', 'llfuse,pyfuse3')
+ 
+ for FUSE_IMPL in BORG_FUSE_IMPL.split(','):
+@@ -15,4 +17,6 @@
+             pass
+         else:
++            if getattr(llfuse, "__version__", None) == "3.3.0":
++                continue
+             has_llfuse = False
+             has_pyfuse3 = True

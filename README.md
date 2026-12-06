@@ -55,6 +55,8 @@ sudo apt install borgbackup
 borg --version
 ```
 
-`apt-cache policy` should show `1.4.5-1+theab2` from the `borgbackup`
-component. This package includes CPython, OpenSSL and libfuse.
-[Package and source manifest](publications/borgbackup-1.4.5-portable.json)
+`apt-cache policy` should show `1.4.5-1+theab3` from the `borgbackup`
+component. Borg uses the system Python and OpenSSL. The recommended system
+packages provide FUSE for `borg mount`, with `python3-llfuse` on Ubuntu
+24.04 armhf. The distribution's APT sources provide runtime updates.
+[Package and source manifest](publications/borgbackup-1.4.5-system.json)

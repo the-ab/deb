@@ -1,0 +1,29 @@
+#!/usr/bin/python3 -I
+"""Use the Borg extensions built against the installed distribution."""
+
+import platform
+import sys
+from pathlib import Path
+
+
+targets = {
+    ("debian", "bookworm"): (3, 11),
+    ("debian", "trixie"): (3, 13),
+    ("ubuntu", "jammy"): (3, 10),
+    ("ubuntu", "noble"): (3, 12),
+    ("ubuntu", "resolute"): (3, 14),
+}
+
+release = platform.freedesktop_os_release()
+target = (release.get("ID", "unknown"), release.get("VERSION_CODENAME", "unknown"))
+expected = targets.get(target)
+if expected is None:
+    sys.exit(f"BorgBackup: unsupported distribution {target[0]} {target[1]}")
+if sys.version_info[:2] != expected:
+    sys.exit(f"BorgBackup: {target[0]} {target[1]} requires its system Python {expected[0]}.{expected[1]}")
+
+extension_tree = Path("/usr/lib/borgbackup-system") / target[1]
+sys.path.insert(0, str(extension_tree))
+from borg.archiver import main
+
+main()
