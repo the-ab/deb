@@ -1,0 +1,541 @@
+Package: i915-sriov-dkms
+Version: 2026.11.05
+Architecture: amd64
+Maintainer: bbaa <bbaa@bbaa.me>
+Installed-Size: 16722
+Depends: dkms (>= 2.1.0.0), build-essential
+Section: kernel
+Priority: optional
+Homepage: https://github.com/strongtz/i915-sriov-dkms
+Description: Linux i915 driver (dkms module) with SR-IOV support
+Filename: pool/nas-manager/i915-sriov-dkms_2026.11.05_amd64.deb
+Size: 2600528
+SHA256: 7f1f5c199e3c726cbd653983994c700079d87d99444ad6bd33214be32f11e3ed
+SHA512: 5371fe8b005a0c52a20e510cca5192ee758042a791896c80f016ca3f01bb226699c641e0302bad70bc47b003562ec8f97e6d3ba848d61732681617ee7bb2f8e9
+
+Package: libldb2
+Source: samba (2:4.22.11+dfsg-0+deb13u1+nas1)
+Version: 2:2.11.0+samba4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 631
+Depends: libc6 (>= 2.38), libldap2 (>= 2.6.2), liblmdb0 (>= 0.9.9), libtalloc2 (>= 2.4.0), libtdb1 (>= 1.3.14), libtevent0t64 (>= 0.15.0)
+Breaks: samba-libs (<< 2:4.19.0~)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: LDAP-like embedded database - shared library
+ ldb is a LDAP-like embedded database built on top of TDB.
+ .
+ It provides a fast database with an LDAP-like API designed
+ to be used within an application. In some ways it can be seen as a
+ intermediate solution between key-value pair databases and a real LDAP
+ database.
+ .
+ This package contains the shared library file.
+Filename: pool/nas-manager/libldb2_2.11.0+samba4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 179860
+SHA256: 65bfbb84c09c50381a774ca7bd6585ed720b8e47a89e0650360a17ffcbe6ca8b
+SHA512: 799cfb1eb7f37bba0b920b6bff36b3498f23ee9723929357f62eab5806aa682403448564bdde1f3e266bda563b1fad56c16170ea151ea002dd0d217eb6be111b
+
+Package: libsmbclient0
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 253
+Depends: samba-libs (= 2:4.22.11+dfsg-0+deb13u1+nas1), libbsd0 (>= 0.0), libc6 (>= 2.38), libndr6 (>= 2:4.17.2), libtalloc2 (>= 2.0.4~git20101213), libtevent0t64 (>= 0.15.0)
+Breaks: libsmbclient (<< 2:4.22.11+dfsg-0+deb13u1+nas1)
+Replaces: libsmbclient
+Provides: libsmbclient (= 2:4.22.11+dfsg-0+deb13u1+nas1)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: shared library for communication with SMB/CIFS servers
+ This package provides a shared library that enables client applications
+ to talk to Microsoft Windows and Samba servers using the SMB/CIFS
+ protocol.
+Filename: pool/nas-manager/libsmbclient0_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 100088
+SHA256: fca00861ae808bdb25e3ff2c21b4328b7a4234c51bad4bbe1925f271a5825e09
+SHA512: e331a230880736b66f4b58191a38f6923c1c23a097d7b29ef4464a51d57837acbbaa1dfabb79522476cdcce3e6688bc395647080873ddbed0099a0a87f0555c0
+
+Package: libtalloc2
+Source: samba (2:4.22.11+dfsg-0+deb13u1+nas1)
+Version: 2:2.4.3+samba4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 126
+Depends: libc6 (>= 2.38)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: hierarchical pool based memory allocator
+ A hierarchical pool based memory allocator with destructors. It uses
+ reference counting to determine when memory should be freed.
+Filename: pool/nas-manager/libtalloc2_2.4.3+samba4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 63752
+SHA256: 0927a702e824fc75dba477e57cb88f18e5091f6977a4306d46986a39b167fae0
+SHA512: 658f6bb0be0c2111982802407bf57667811fa0c4e764d909a34c9bc678314e719a6017c807196a581d1f0770a89537a6225e4ab2ddc661d54bbbb40b099cbcba
+
+Package: libtdb1
+Source: samba (2:4.22.11+dfsg-0+deb13u1+nas1)
+Version: 2:1.4.13+samba4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 171
+Depends: libc6 (>= 2.34)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: Trivial Database - shared library
+ This is a simple database API. It is modelled after the structure
+ of GDBM. TDB features, unlike GDBM, multiple writers support with
+ appropriate locking and transactions.
+ .
+ This package contains the shared library file.
+Filename: pool/nas-manager/libtdb1_1.4.13+samba4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 83560
+SHA256: 547d67fe207e5e68cea81bed637642343bb0197d8953a5e895bfaa1de62dac9c
+SHA512: 2cb8f98c671f8629dba1c3b3a308e44030362232759cd52fb73d17e2e7c7e9e36527fbf3784ad363ef9d9a582f3993948502609bde5db538b26a3ad30f6dfc1c
+
+Package: libtevent0t64
+Source: samba (2:4.22.11+dfsg-0+deb13u1+nas1)
+Version: 2:0.16.2+samba4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 176
+Depends: libc6 (>= 2.34), libtalloc2 (>= 2.1.0)
+Breaks: libtevent0 (<< 2:0.16.2+samba4.22.11+dfsg-0+deb13u1+nas1~)
+Replaces: libtevent0
+Provides: libtevent0 (= 2:0.16.2+samba4.22.11+dfsg-0+deb13u1+nas1)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: talloc-based event loop library - shared library
+ tevent is a simple library that can handle the main event loop for an
+ application. It supports three kinds of events: timed events, file
+ descriptors becoming readable or writable and signals.
+ .
+ Talloc is used for memory management, both internally and for private
+ data provided by users of the library.
+ .
+ This package provides the shared library file.
+Filename: pool/nas-manager/libtevent0t64_0.16.2+samba4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 78704
+SHA256: 196ba1fef6ec63be798be9672b117f0f20a6efd0fb438fcfe71c49b57568998d
+SHA512: be0c720772fa880fb8972191bd3d8d2c450c212aec6160555977749939448fccd29b796d97c3d3c9daa12421f1f254c59bfd7ab98c2d451e0e18f58cf26c3ea3
+
+Package: libwbclient0
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 153
+Depends: libbsd0 (>= 0.0), libc6 (>= 2.38)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: Samba winbind client library
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file and printer sharing with
+ Microsoft Windows, OS X, and other Unix systems.
+ .
+ This package provides a library for client applications that interact
+ via the winbind pipe protocol with a Samba winbind server.
+Filename: pool/nas-manager/libwbclient0_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 72272
+SHA256: a2af4579326c44cee7cd7e38eef616b760304621d62070fdb699a477dc8060bf
+SHA512: 6083a4819d2eb8eef27979cb262957f8b06d1587421697a7f190aaba264603404c868bd06d3fd5ec143d99d14dea204a846e5c60ff9f88f0a0c206f48679aa92
+
+Package: linux-headers-6.18.64-nas-manager-lts
+Source: linux-nas-manager
+Version: 6.18.64-1+nas1
+Architecture: amd64
+Maintainer: NAS Manager Kernel Build <builds@example.invalid>
+Installed-Size: 58586
+Section: kernel
+Priority: optional
+Homepage: https://www.kernel.org/
+Description: Linux kernel headers for 6.18.64-nas-manager-lts on amd64
+ This package provides kernel header files for 6.18.64-nas-manager-lts on amd64
+ .
+ This is useful for people who need to build external modules
+Filename: pool/nas-manager/linux-headers-6.18.64-nas-manager-lts_6.18.64-1+nas1_amd64.deb
+Size: 10294584
+SHA256: 7c1db2c0529d6dfaf1e6e81a770f05fa3be7a564409cfcc6d7ea808463a5603c
+SHA512: 4c86643b919271e4c66d599f48d793201572f69e9b91130231de9a9e37882c9919f21d25c4281994ed5bffb1aba4b8171d13a26195701645af31e68000ec88c5
+
+Package: linux-image-6.18.64-nas-manager-lts
+Source: linux-nas-manager
+Version: 6.18.64-1+nas1
+Architecture: amd64
+Maintainer: NAS Manager Kernel Build <builds@example.invalid>
+Installed-Size: 181412
+Section: kernel
+Priority: optional
+Homepage: https://www.kernel.org/
+Description: Linux kernel, version 6.18.64-nas-manager-lts
+ This package contains the Linux kernel, modules and corresponding other
+ files, version: 6.18.64-nas-manager-lts.
+Filename: pool/nas-manager/linux-image-6.18.64-nas-manager-lts_6.18.64-1+nas1_amd64.deb
+Size: 171071944
+SHA256: d9644e849ad20904efa8dd0a454238478bad0752cee762d10a28b97f8e99d5a9
+SHA512: fbc5c5cc4435c59cdbf10d4148b2621deef2cbf00fa9455a82388c6c8145e892b6f5b9cc18094a677889c3148036f89ba56478c5ea0d4932752ffeb9f3948765
+
+Package: mdadm
+Version: 4.6-3~bpo13+nas1
+Architecture: amd64
+Maintainer: Daniel Baumann <daniel@debian.org>
+Installed-Size: 1302
+Depends: udev, debconf (>= 0.5) | debconf-2.0, libc6 (>= 2.38), libudev1 (>= 183)
+Recommends: kmod
+Suggests: default-mta | mail-transport-agent
+Section: admin
+Priority: optional
+Homepage: https://github.com/md-raid-utilities/mdadm
+Description: tool for managing Linux MD devices (software RAID)
+ The mdadm tool is used to create, manage, and monitor Linux MD (software
+ RAID) devices.
+ .
+ This package configures mdadm to by default assemble arrays automatically
+ during the system startup process.
+Filename: pool/nas-manager/mdadm_4.6-3-bpo13+nas1_amd64.deb
+Size: 452624
+SHA256: e88eb6756825d0dd7c6382a8566ccb650bbefe72c218ff5dfd26fb0dcbdb47f7
+SHA512: a1c2de13e92076e9526c9a701e00ec29dae90811730e0fcef787d7fd836f2dcc5b2ebcde28b32c1bd13cea3436553490abd17827b9b610c21a5f446da2365bca
+
+Package: nas-manager-igpu-guest
+Version: 1:0.5.10~dev-2
+Architecture: amd64
+Section: metapackages
+Priority: optional
+Maintainer: the-ab <ab.insidex@googlemail.com>
+Depends: i915-sriov-dkms (= 2026.11.05), linux-image-6.18.64-nas-manager-lts (= 6.18.64-1+nas1), linux-headers-6.18.64-nas-manager-lts (= 6.18.64-1+nas1), zfs-dkms (>= 2.4.4), zfsutils-linux (>= 2.4.4), zfs-zed (>= 2.4.4)
+Description: NAS Manager qualified iGPU dependency profile
+ Tracks the matched Intel VF driver and, for the guest, the kernel.
+Filename: pool/nas-manager/nas-manager-igpu-guest_0.5.10-dev-2_amd64.deb
+Size: 872
+SHA256: d6f313bf44093d9fa09da365125ebdaf7c30764d620c4487046508f19a3d1983
+SHA512: 646207d18f2977b06416b636ef92a7c9bc2d2aa58ab135fb2dd09e19eb3b904dc66280a53644bc010da523a456ba79428d12da2728c0f444ec2870b1a82549d3
+
+Package: nas-manager-igpu-host
+Version: 1:0.5.10~dev-2
+Architecture: amd64
+Section: metapackages
+Priority: optional
+Maintainer: the-ab <ab.insidex@googlemail.com>
+Depends: i915-sriov-dkms (= 2026.11.05)
+Description: NAS Manager qualified iGPU dependency profile
+ Tracks the matched Intel VF driver and, for the guest, the kernel.
+Filename: pool/nas-manager/nas-manager-igpu-host_0.5.10-dev-2_amd64.deb
+Size: 790
+SHA256: 11a458f754ca88a3180c3ecd36d34dbcb6784a1de46eb592958da57dc1a43ce2
+SHA512: 00ad0bb4f17151e52a15faf26ab0c55afe2ab686895bce8afc7b4e46ca95d2ba06b42533031ded5c4ed91686421bcccc81b856ab4bca16e9b885def369c95483
+
+Package: nas-manager-setup
+Version: 0.5.10~dev-76+git
+Architecture: amd64
+Section: admin
+Priority: optional
+Maintainer: the-ab <ab.insidex@googlemail.com>
+Depends: bash, ca-certificates, git, git-lfs, gnupg, python3
+Description: NAS Manager setup source for Proxmox VE
+ Provides the encrypted pinned Host and guest setup source and its launcher.
+ Run nas-manager-setup explicitly to start host setup.
+Filename: pool/nas-manager/nas-manager-setup_0.5.10-dev-76_git_amd64.deb
+Size: 31516870
+SHA256: acf1450f286e6184c268277ab64965007180a9fd6f5733be06acb748d054bfea
+SHA512: 759a6611a8b7d773b8b01141033bb09bac8675431abb339facad2ddbd82385552b31a4e87f144598359dc25fbfd4a110660fa2e3684c48654dd5bdd995a586de
+
+Package: python3-ldb
+Source: samba (2:4.22.11+dfsg-0+deb13u1+nas1)
+Version: 2:2.11.0+samba4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 195
+Depends: libldb2 (= 2:2.11.0+samba4.22.11+dfsg-0+deb13u1+nas1), python3 (<< 3.14), python3 (>= 3.13~), python3:any, libc6 (>= 2.25), libpython3.13 (>= 3.13.0~rc3), libtalloc2 (>= 2.0.4~git20101213)
+Breaks: python3-ldb-dev
+Replaces: python3-ldb-dev, python3-samba (= 2:4.21.2+dfsg-1)
+Section: python
+Priority: optional
+Homepage: https://www.samba.org
+Description: Python 3 bindings for LDB
+ ldb is a LDAP-like embedded database built on top of TDB.
+ .
+ This package contains the Python 3 bindings for ldb.
+Filename: pool/nas-manager/python3-ldb_2.11.0+samba4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 78348
+SHA256: 05b16b091fdc219dffa9a6eff89d36eb5976072c4c7c50196d8e5e1f5b7acf7c
+SHA512: a1519413891f320a7d3edc5c269e684f01393edf43a8b88a4d3e2992539791ec12d2c45a1db1bee9551dc154ab1386c049cf527bad41092c86ccc4b6ee73065d
+
+Package: python3-samba
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 20433
+Depends: python3-ldb (= 2:2.11.0+samba4.22.11+dfsg-0+deb13u1+nas1), samba-libs (= 2:4.22.11+dfsg-0+deb13u1+nas1), python3-tdb, python3-cryptography, python3 (<< 3.14), python3 (>= 3.13~), python3:any, libbsd0 (>= 0.0), libc6 (>= 2.34), libgnutls30t64 (>= 3.7.0), libldb2 (>= 2:2.10.0), libndr6 (>= 2:4.22.0~rc1), libpython3.13 (>= 3.13.0~rc3), libtalloc2 (>= 2.0.4~git20101213), libtevent0t64 (>= 0.15.0), python3-talloc (>= 2.3.0)
+Recommends: tdb-tools
+Breaks: samba (<< 2:4.20.1+dfsg-2~), samba-common-bin (<< 2:4.20.1+dfsg-2~)
+Replaces: samba (<< 2:4.20.1+dfsg-2~), samba-common-bin (<< 2:4.20.1+dfsg-2~), samba-libs (<< 2:4.16.0+dfsg-1~)
+Section: python
+Priority: optional
+Homepage: https://www.samba.org
+Description: Python 3 bindings for Samba
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file sharing with Microsoft Windows, OS X,
+ and other Unix systems.  Samba can also function as a domain controller
+ or member server in Active Directory or NT4-style domains.
+ .
+ This package contains Python 3 bindings for most Samba libraries.
+Filename: pool/nas-manager/python3-samba_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 2868872
+SHA256: 2fbd2e29d9efefb1499062913f0c6b241db2aecfec8dd77d33149fbcb45a0ceb
+SHA512: 1e9f834af15babcebc14a398781ab6080d6c785645929266121b8918131e3ac7410d8c504958fa3fd1a6a58e56d7d70fcfec5a4072661dc5ccb6c15492102ee4
+
+Package: python3-talloc
+Source: samba (2:4.22.11+dfsg-0+deb13u1+nas1)
+Version: 2:2.4.3+samba4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 114
+Depends: python3 (<< 3.14), python3 (>= 3.13~), libc6 (>= 2.4), libpython3.13 (>= 3.13.0~rc3), libtalloc2 (>= 2.0.4~git20101213)
+Breaks: python3-talloc-dev
+Replaces: python3-talloc-dev
+Section: python
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: hierarchical pool based memory allocator - Python3 bindings
+ A hierarchical pool based memory allocator with destructors. It uses
+ reference counting to determine when memory should be freed.
+ .
+ This package contains the Python 3 bindings.
+Filename: pool/nas-manager/python3-talloc_2.4.3+samba4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 53408
+SHA256: 69aafc1167ce603bb1560421dc53174b7da154b9399365daca44456137b34b5a
+SHA512: 8e0c27fa92f6ace841ca568e59d6c4dcb470cd3511377c4f5b5af0e269936bd472121ece8c2f8442e0b815cd7bb43e4a7f11469b0134d5a7381b61136a6a23d2
+
+Package: python3-tdb
+Source: samba (2:4.22.11+dfsg-0+deb13u1+nas1)
+Version: 2:1.4.13+samba4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 112
+Depends: python3 (<< 3.14), python3 (>= 3.13~), python3:any, libc6 (>= 2.4), libtdb1 (>= 1.3.11)
+Section: python
+Priority: optional
+Homepage: https://www.samba.org
+Description: Python3 bindings for TDB
+ This is a simple database API. It is modelled after the structure
+ of GDBM. TDB features, unlike GDBM, multiple writers support with
+ appropriate locking and transactions.
+ .
+ This package contains the Python3 bindings.
+Filename: pool/nas-manager/python3-tdb_1.4.13+samba4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 55276
+SHA256: f684721e6cdf0f254b1611240239a693dba900bcba008bef0feb30f324ce4d1f
+SHA512: 1da6973ffb5a2770413ef237547d40e3172548b29b768971728e1b091d9f5caf25bcf14b5fbee777b2910126150d7eef795964ceca44df3919458c299ae02d20
+
+Package: samba-common-bin
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 4995
+Depends: samba-common, libbsd0 (>= 0.4.0), libc6 (>= 2.38), libcups2t64 (>= 1.7.0), libgnutls30t64 (>= 3.7.0), libjansson4 (>= 2.14), libldap2 (>= 2.6.2), libncurses6 (>= 6), libndr6 (>= 2:4.20.0~rc1), libpopt0 (>= 1.14), libreadline8t64 (>= 6.0), libsmbldap2 (>= 2:4.16.6), libtalloc2 (>= 2.4.0), libtdb1 (>= 1.2.7+git20101215), libtevent0t64 (>= 0.15.0), libtinfo6 (>= 6), libwbclient0 (>= 2:4.0.3+dfsg1), samba-libs (= 2:4.22.11+dfsg-0+deb13u1+nas1)
+Recommends: python3-samba
+Suggests: heimdal-clients
+Breaks: samba (<< 2:4.20.1+dfsg-2~), samba-libs (<< 2:4.19.0~), winexe (<< 2:4.21.1+dfsg-3~)
+Replaces: samba (<< 2:4.20.1+dfsg-2~), samba-libs (<< 2:4.19.0~), winexe (<< 2:4.21.1+dfsg-3~)
+Provides: winexe (= 2:4.22.11+dfsg-0+deb13u1+nas1)
+Section: net
+Priority: optional
+Homepage: https://www.samba.org
+Description: Samba common files used by both the server and the client
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file sharing with Microsoft Windows, OS X,
+ and other Unix systems.  Samba can also function as a domain controller
+ or member server in Active Directory or NT4-style domains.
+ .
+ This package contains the common files that are used by both the server
+ (provided in the samba package) and the client (provided in the smbclient
+ package).
+Filename: pool/nas-manager/samba-common-bin_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 1336268
+SHA256: 377419c08cb484b29775e278c8d65c1009a42a32e4f4c3ac20ee71d62c814d47
+SHA512: a109a9518dab07e8c7de31e102b45573090cce94ee7e71c1891b8f8c32c54b844caf99a2f42f845c031ae7b9b0bd3d598c66c6b8a060fa6eebf4d519ef6a4c72
+
+Package: samba-common
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: all
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 124
+Depends: ucf
+Recommends: samba-common-bin
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.samba.org
+Description: common files used by both the Samba server and client
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file and printer sharing with
+ Microsoft Windows, OS X, and other Unix systems.
+ .
+ This package contains common files used by all parts of Samba.
+Filename: pool/nas-manager/samba-common_4.22.11+dfsg-0+deb13u1+nas1_all.deb
+Size: 66388
+SHA256: 7ad9c56493fee027019fc519c7d4bd31bef178ffe95b01c17464739530d385ac
+SHA512: 4d60e50d47006c09e35a51b625fb2d0b24b81296a7593242f8d54003af38ed2c46f729cd8cb19425523b8b227b91d472787f3d11b3fce6b70a90fc2de88f97e4
+
+Package: samba-libs
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 25950
+Depends: libacl1 (>= 2.2.23), libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libbsd0 (>= 0.5.0), libc6 (>= 2.38), libcap2 (>= 1:2.10), libcrypt1 (>= 1:4.1.0), libgnutls30t64 (>= 3.8.2), libicu76 (>= 76.1-1~), libjansson4 (>= 2.14), libkeyutils1 (>= 1.5.9), libldap2 (>= 2.6.2), libldb2 (= 2:2.11.0+samba4.22.11+dfsg-0+deb13u1+nas1), libpam0g (>= 0.99.7.1), libpopt0 (>= 1.14), libsystemd0, libtalloc2 (>= 2.4.0), libtdb1 (>= 1.3.17), libtevent0t64 (>= 0.15.0), libtirpc3t64 (>= 1.0.2), libwbclient0 (>= 2:4.5.0+dfsg), zlib1g (>= 1:1.1.4)
+Breaks: libwbclient0 (<< 2:4.16.1+dfsg-7~), samba (<< 2:4.17.0+dfsg-2~), sssd-ad (<< 2.9.4-1+b1), sssd-ad-common (<< 2.9.4-1+b1), sssd-ipa (<< 2.9.4-1+b1)
+Replaces: libwbclient0 (<< 2:4.16.1+dfsg-7~), samba (<< 2:4.17.0+dfsg-2~)
+Provides: libndr5 (= 2:4.22.11+dfsg-0+deb13u1+nas1), libndr6 (= 2:4.22.11+dfsg-0+deb13u1+nas1), libsmbldap2 (= 2:4.22.11+dfsg-0+deb13u1+nas1)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.samba.org
+Description: Samba core libraries
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file sharing with Microsoft Windows, OS X,
+ and other Unix systems.  Samba can also function as a domain controller
+ or member server in Active Directory or NT4-style domains.
+ .
+ This package contains the shared libraries.
+Filename: pool/nas-manager/samba-libs_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 6046020
+SHA256: c88642480457f93e360a6fcbab3210d09c2669af42258fc87b91ae8780727f43
+SHA512: 6fefaa0986e187b6f30456b9cca7c97a8228d3db3157ac0b3b9824962ff5c21246398d71cfab7fd884e79846ec837f3d49380d1b0d5da62a6fb86387df3219ab
+
+Package: samba-vfs-modules
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 67
+Section: oldlibs
+Priority: optional
+Homepage: https://www.samba.org
+Description: Samba Virtual FileSystem plugins (transitional package)
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file sharing with Microsoft Windows, OS X,
+ and other Unix systems.  Samba can also function as a domain controller
+ or member server in Active Directory or NT4-style domains.
+ .
+ Virtual FileSystem modules are stacked shared libraries extending the
+ functionality of Samba.  This package used to provide VFS modules for
+ samba, but since version 4.20.2+dfsg-3, most of the modules were merged
+ into main samba package, or into their own separate packages -
+ samba-vfs-ceph and samba-vfs-glusterfs.
+ .
+ This package can safely be removed.
+Filename: pool/nas-manager/samba-vfs-modules_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 47096
+SHA256: 79012f90b4168f27de1be77de8baf81aa2556d90c153d7174fb1eb59cc04df5d
+SHA512: 5b550390808e38022fd5f888bdd56a52685c47c8d97744908248471dbc7e288dc84f0c660d0b21de40b798647d6446f154c826189acd4863f2420a2267271a07
+
+Package: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 5611
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: passwd, procps, samba-common, samba-common-bin (= 2:4.22.11+dfsg-0+deb13u1+nas1), libbsd0 (>= 0.6.0), libc6 (>= 2.38), libcups2t64 (>= 1.7.0), libdbus-1-3 (>= 1.10), libgnutls30t64 (>= 3.7.0), libldap2 (>= 2.6.2), libldb2 (>= 2:2.10.0), libndr6 (>= 2:4.20.0~rc1), libpopt0 (>= 1.14), libtalloc2 (>= 2.4.0), libtasn1-6 (>= 4.14), libtdb1 (>= 1.2.7+git20101215), libtevent0t64 (>= 0.15.0), libtirpc3t64 (>= 1.0.2), liburing2 (>= 2.3), samba-libs (= 2:4.22.11+dfsg-0+deb13u1+nas1)
+Recommends: attr, python3-samba, samba-ad-dc
+Suggests: ctdb, ufw, winbind, samba-vfs-ceph, samba-vfs-glusterfs
+Breaks: samba-ad-dc (<< 2:4.20.1+dfsg-2~), samba-ad-provision (<< 2:4.22.11+dfsg), samba-libs (<< 2:4.19.0~), samba-vfs-modules (<< 2:4.20.2+dfsg-3~)
+Replaces: samba-libs (<< 2:4.19.0~), samba-vfs-modules (<< 2:4.20.2+dfsg-3~)
+Section: net
+Priority: optional
+Homepage: https://www.samba.org
+Description: SMB/CIFS file, print, and login server for Unix
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file and printer sharing with
+ Microsoft Windows, OS X, and other Unix systems.  Samba can also function
+ as an Active Directory or NT4-style domain controller, and can integrate
+ with Active Directory realms or NT4 domains as a member server.
+ .
+ This package provides the components necessary to use Samba as a stand-alone
+ file and print server or as an NT4 domain controller.  For use in an NT4
+ domain or Active Directory realm, you will also need the winbind package.
+ To use samba as an Active Directory domain controller (AD DC), please install
+ samba-ad-dc package.
+ .
+ This package is not required for connecting to existing SMB/CIFS servers
+ (see smbclient) or for mounting remote filesystems (see cifs-utils).
+Filename: pool/nas-manager/samba_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 1337552
+SHA256: 9b4a222d23ce634dd7c3b0681d87710f84fd028ffd71c48268849113889ef7a3
+SHA512: 1ba267bffc3326bbfc65e17d6e239ce563654c67d99ba9eca2885646af751c1b39a81cde1f528be92c713f7a36e7f8a227331ea2ab4eeaa83842d39656733290
+
+Package: smbclient
+Source: samba
+Version: 2:4.22.11+dfsg-0+deb13u1+nas1
+Architecture: amd64
+Maintainer: Debian Samba Maintainers <pkg-samba-maint@lists.alioth.debian.org>
+Installed-Size: 2174
+Depends: samba-common, samba-libs (= 2:4.22.11+dfsg-0+deb13u1+nas1), libarchive13t64 (>= 3.0.4), libbsd0 (>= 0.0), libc6 (>= 2.38), libgnutls30t64 (>= 3.7.0), libndr6 (>= 2:4.20.0~rc1), libpopt0 (>= 1.14), libreadline8t64 (>= 6.0), libsmbclient0 (>= 2:4.10.0+dfsg), libtalloc2 (>= 2.4.0), libtevent0t64 (>= 0.15.0)
+Suggests: cifs-utils, heimdal-clients
+Provides: samba-client
+Section: net
+Priority: optional
+Homepage: https://www.samba.org
+Description: command-line SMB/CIFS clients for Unix
+ Samba is an implementation of the SMB/CIFS protocol for Unix systems,
+ providing support for cross-platform file and printer sharing with
+ Microsoft Windows, OS X, and other Unix systems.
+ .
+ This package contains command-line utilities for accessing Microsoft
+ Windows and Samba servers, including smbclient, smbtar, and smbspool.
+ Utilities for mounting shares locally are found in the package
+ cifs-utils.
+Filename: pool/nas-manager/smbclient_4.22.11+dfsg-0+deb13u1+nas1_amd64.deb
+Size: 503200
+SHA256: 6197033902f9f89317adccfdd950dd7fcb0266bcf3b519c5eb914f3e49e596ee
+SHA512: 03100860b46faecb111e75c6e2487f0f10ed869af13015333ef478c9e9eb4813b02857179f990a7424f488c33144d87273344393485a4483bccd49c539b9b815
+
+Package: xrdp
+Version: 0.10.1-3.1+deb13u2+nas3
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 4523
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: adduser, sysvinit-utils (>= 3.06-4), ssl-cert, libc6 (>= 2.34), libfuse2t64 (>= 2.6), libjpeg62-turbo (>= 1.3.1), libopus0 (>= 1.1), libpam0g (>= 0.99.7.1), libssl3t64 (>= 3.0.0), libx11-6, libxfixes3, libxrandr2 (>= 2:1.2.0)
+Recommends: fuse, xorgxrdp
+Suggests: guacamole
+Section: net
+Priority: optional
+Homepage: https://www.xrdp.org/
+Description: Remote Desktop Protocol (RDP) server
+ xrdp offers a graphical login to a remote client using
+ RDP (the Remote Desktop Protocol). xrdp can connect to
+ a locally created X.org session with the xorgxrdp drivers,
+ to a VNC X11 server, and forward to another RDP server.
+ .
+ xrdp accepts connections from freerdp, rdesktop, and the
+ built-in terminal server / remote desktop clients of
+ Microsoft Windows operating systems.
+ In the xorgxrdp (which replaces X11RDP) and VNC modes,
+ it provides a fully functional Linux terminal server,
+ offering an X-Window desktop to the user. In the RDP
+ or VNC forwarding mode, any sort of desktop can be used.
+Filename: pool/nas-manager/xrdp_0.10.1-3.1+deb13u2+nas3_amd64.deb
+Size: 621956
+SHA256: f5c706982120328b415abd8431f168f93218ef40c442f976379fccba1dfbfba9
+SHA512: 34fa1222e71f18dd5d0c4d6792a33d992e10c7a90c601f259648c30f5cf83b7c9ba463d38ae0b50ee6eb440be20455709e36dfdb8ce1b0b54672e249845d9214
+
