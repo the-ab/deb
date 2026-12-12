@@ -5,7 +5,7 @@ Origin: the-ab
 Label: the-ab packages
 Suite: stable
 Codename: stable
-Date: Sat, 12 Dec 2026 22:30:45 +0000
+Date: Sat, 12 Dec 2026 22:34:24 +0000
 Architectures: amd64 arm64 armhf i386
 Components: main u3 nas-manager borgbackup
 Acquire-By-Hash: yes
@@ -23,8 +23,8 @@ SHA256:
  2c36e452eab0c418fbd8c227e6566cbbf41f1f00803c3b10ba22c0c1fb2f2c31 448 main/binary-amd64/Packages.xz
  ad88ff95848e137641fa90c5be017574c3288e0a3aed1a3636a27a9fd425f69e 537 main/binary-armhf/Packages
  2c36e452eab0c418fbd8c227e6566cbbf41f1f00803c3b10ba22c0c1fb2f2c31 448 main/binary-armhf/Packages.xz
- 52505e94545d51afd8c93d30d31ecca377cb9a28c558ba4a43c9bea88d6cc9e9 48626 nas-manager/binary-amd64/Packages
- 425bb249a4ebf233bcf19ad863d814ae503b5644173d5fa9936be2ab035d32da 9588 nas-manager/binary-amd64/Packages.xz
+ fb74cc41592c6dfff40cc82ef73a8f3b6acbf8385fc9a6cda8ac95af1d35ed95 27314 nas-manager/binary-amd64/Packages
+ 5ad8230c56b2d705bb7f9f6d616850f84f874462de0c95c720e86cc9ed4633bc 7452 nas-manager/binary-amd64/Packages.xz
  baeb8a7f11e4c311bb9aaf05dbcd0f9f5e5266fe3665593182830e2116f684cb 4305 u3/binary-armhf/Packages
  4d77abcf3e04f18a17215c4e3592df86c235ed66ae2456c218df987dc9c7b400 1380 u3/binary-armhf/Packages.xz
 SHA512:
@@ -40,14 +40,14 @@ SHA512:
  17d3679e045a215c875f2ae317ad0df2bfd0808590112fd4362ff76f35cfda6bb5bf766fa40d623cda8947fe58f67d631628d9920cd546b41f89ef1e57b50dad 448 main/binary-amd64/Packages.xz
  32717a222b81c24c88372e1026984b818d3b5975f4f40cff617fa297accb6a48be0708a0097218ddffb308ada7ad599a6a4bc21b882ba60d58921f64646c5cbc 537 main/binary-armhf/Packages
  17d3679e045a215c875f2ae317ad0df2bfd0808590112fd4362ff76f35cfda6bb5bf766fa40d623cda8947fe58f67d631628d9920cd546b41f89ef1e57b50dad 448 main/binary-armhf/Packages.xz
- 03d12abf1d423567c13fa97826b676dc85eb790b0e16dc018fb4430d6033f2b2a5a2fcd09b5be84d405736ecc6ff7be7878bf8766c9f4d77333b8a583ef6fb62 48626 nas-manager/binary-amd64/Packages
- 2f6442036fb13dad23760d6de6532bd875481637d691f6f0bada39037282a5aa89213f10c934f04871e339e6a5f4f38dad0125060bfdece467ae9b22b7db22c8 9588 nas-manager/binary-amd64/Packages.xz
+ 0728bedd04a25bcbb37f4654f378a1e8dd81eed57156508031ea422bd65926017069e2816e0d7ee8880ec4100a4cb85ffc081a7ca61242234e2919e31aeb99ad 27314 nas-manager/binary-amd64/Packages
+ dbb0a5b0c16f5fcf35264dda3760aa02ce3a6ec89beb4598bf151f5fc133073e665af76f4a19d1a58479e924630676b57f5beed0e5995c78513d9935e1980ac2 7452 nas-manager/binary-amd64/Packages.xz
  7ed27f6326691d2e087251aa2f0e57655da445529646543804d2bac8eed09c31727235c359aeba80390067a2104cbdd2d1baba15849363861b2f2dc2457e6a47 4305 u3/binary-armhf/Packages
  ab8ca197fb7d802d4ff51a66e4d78b1928ad328bcec175dd1458a6331a2b2cc962484c3fbb99020ea046904507531413b54bf2ab0a45ca57e2c7342c7d6cd3b2 1380 u3/binary-armhf/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQToU0bKJGHh+kWsfHzYW8CQSXzouQUCax3LFQAKCRDYW8CQSXzo
-ub+fAQDvo1BBuWMD+R/RJAsp2gqowt9mXri0VYjmBnN8XzdiPAD8CPRwIkpY/MXq
-qSZISTJdxcXWNGAMt0Wo5BcW7J2BmAQ=
-=QNoI
+iHUEARYIAB0WIQToU0bKJGHh+kWsfHzYW8CQSXzouQUCax3L8AAKCRDYW8CQSXzo
+ufZkAP9PbcNv7CChNKnwNlmcehwYfXMFBM3Oa5S4VeirdogYhgEA04dHbs7NrSRR
+qTHUqcBqTyFO3REeVw6Z0+JDX3Zvkgo=
+=2zbN
 -----END PGP SIGNATURE-----
