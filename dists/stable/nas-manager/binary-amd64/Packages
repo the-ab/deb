@@ -240,21 +240,6 @@ SHA256: 11a458f754ca88a3180c3ecd36d34dbcb6784a1de46eb592958da57dc1a43ce2
 SHA512: 00ad0bb4f17151e52a15faf26ab0c55afe2ab686895bce8afc7b4e46ca95d2ba06b42533031ded5c4ed91686421bcccc81b856ab4bca16e9b885def369c95483
 
 Package: nas-manager-setup
-Version: 0.5.10~dev-81+git
-Architecture: amd64
-Section: admin
-Priority: optional
-Maintainer: the-ab <ab.insidex@googlemail.com>
-Depends: bash, ca-certificates, git, git-lfs, gnupg, python3
-Description: NAS Manager setup source for Proxmox VE
- Provides the encrypted pinned Host and guest setup source and its launcher.
- Run nas-manager-setup explicitly to start host setup.
-Filename: pool/nas-manager/nas-manager-setup_0.5.10-dev-81_git_amd64.deb
-Size: 31884818
-SHA256: 5b8731e229e94f442d0f6220c900e4173de865cd75943b54a2b37ed0984560c1
-SHA512: 5de9ce66e5ebc58ec5747ced82084f521335de8ea1dca482cdc215f7a7612d282484759b56160aacb7b82d87ade7b60f3985011d80b38c22cf3e91774468ce72
-
-Package: nas-manager-setup
 Version: 0.5.10~dev-90+git
 Architecture: amd64
 Section: admin
