@@ -314,6 +314,21 @@ Size: 34344686
 SHA256: 6b58c4c01840bbf1fb54cd5397057513da022a5ed5b6399aefa3d97c09d1d2e1
 SHA512: a948676f97617b06ca0486bed5ca97d8cee2affa2d5df14a7a07af7d32cdfb63c6f7aba0cc740d69fbe229eca0d93854746cd920eeba17836f06e78a4461383c
 
+Package: nas-manager-setup
+Version: 0.5.10~dev-98+git
+Architecture: amd64
+Section: admin
+Priority: optional
+Maintainer: the-ab <ab.insidex@googlemail.com>
+Depends: bash, ca-certificates, git, git-lfs, gnupg, python3
+Description: NAS Manager setup source for Proxmox VE
+ Provides the encrypted pinned Host and guest setup source and its launcher.
+ Run nas-manager-setup explicitly to start host setup.
+Filename: pool/nas-manager/nas-manager-setup_0.5.10-dev-98_git_amd64.deb
+Size: 34345856
+SHA256: f40175357dfde2d6fc8257088b4a4f01005b5e8d6c56b591a640d796f5066a80
+SHA512: 9f97f4fbf9ccaa52500837a211da535975f95bd8d95a6f4fa1eb878eefd59c543f10a7d7c0449cc07e0e916f61d97af248eb19d8a5b5a4b197455ae8fe7b69c6
+
 Package: python3-ldb
 Source: samba (2:4.22.11+dfsg-0+deb13u2+nas1)
 Version: 2:2.11.0+samba4.22.11+dfsg-0+deb13u2+nas1
