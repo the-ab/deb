@@ -1,0 +1,67 @@
+{
+  "component": "pbs-client",
+  "date": "2026-12-18",
+  "package": "proxmox-backup-client",
+  "version": "4.2.15-1+theab2",
+  "architecture": "armhf",
+  "target": "Ubuntu 22.04, 24.04 and 26.04 LTS, Debian 12 and 13, ARMv7 hard-float",
+  "upstream": "https://git.proxmox.com/git/proxmox-backup.git",
+  "tag": "v4.2.15",
+  "revisions": {
+    "proxmox-backup": "bce28e9fd61111e422ce8c78da06405db5b387b1",
+    "proxmox": "cd1bb77a4bd944ee6af3877b954992e0ae0ff0b7",
+    "pxar": "091a8a382d0d6fc71025351fb35c51b1f3b0074d",
+    "proxmox-fuse": "ac99ac97f7c2eb7ab9ee6ec3b41034e68b1eca7d",
+    "pathpatterns": "5323cbe49ae5d592eb8a3fa2e215550e83dd7fba"
+  },
+  "license": "AGPL-3.0-or-later, dependency licenses in source bundle",
+  "source": "sources/pbs-client/proxmox-backup-client_4.2.15-1+theab2.tar.xz",
+  "source_sha256": "9c98abe6da3ec6da32bc79fb52b9d360c8a630252acea9c9932c5d49d407d1ca",
+  "binary": "pool/pbs-client/proxmox-backup-client_4.2.15-1+theab2_armhf.deb",
+  "binary_sha256": "71de7bdf33096d7055322ddb43bd333f92d88202dc5aa0c800ab6d5b20413049",
+  "build": "packaging/proxmox-backup-client",
+  "checks": [
+    "Two package creation runs produced an identical .deb SHA-256. Verified package contents and modes. The repository verifier rejected a corrupted package and gpgv rejected a modified InRelease.",
+    "Built without network access from the published source bundle, using locked Rust packages and the Ubuntu 22.04 ARMv7 sysroot. Both binaries match theab1 byte for byte.",
+    "Signed APT install on five clean armhf userspaces under QEMU. Upgrade from theab1 on Jammy and Bookworm. The old libssl3 dependency was unsatisfiable on Noble, Resolute and Trixie.",
+    "Local pxar creation, listing and extraction. Encrypted backup and restore, ACL, xattr, symlink and hard link verification against an isolated Proxmox Backup Server 4.2.15.",
+    "Unencrypted backup and restore of a 4294967553-byte file, byte comparison, file after the large entry, preserved timestamp in 2041 and swap path exclusion."
+  ],
+  "limitations": [
+    "No FUSE mount, map or unmap commands on any of the five systems.",
+    "Revision theab2 tested in isolated QEMU ARMv7 containers. No physical device or production server changes."
+  ],
+  "previous_revision": "4.2.15-1+theab1",
+  "openssl_dependency": "libssl3 | libssl3t64",
+  "program_sha256": {
+    "proxmox-backup-client": "0c57cc722cf26d7763e3c8af50a950f179624f97ec9374266f81d41eee07f155",
+    "pxar": "d5f1a752e528364e90052492b0294adfb17444a95f6db27e3dab644e8a4256a5"
+  },
+  "tested_systems": [
+    {
+      "system": "Ubuntu 22.04.5 LTS",
+      "openssl": "libssl3:armhf 3.0.2-0ubuntu1.30",
+      "upgrade_from_theab1": true
+    },
+    {
+      "system": "Ubuntu 24.04.5 LTS",
+      "openssl": "libssl3t64:armhf 3.0.13-0ubuntu3.18",
+      "upgrade_from_theab1": false
+    },
+    {
+      "system": "Ubuntu 26.04.1 LTS",
+      "openssl": "libssl3t64:armhf 3.5.5-1ubuntu3.8",
+      "upgrade_from_theab1": false
+    },
+    {
+      "system": "Debian GNU/Linux 12 (bookworm)",
+      "openssl": "libssl3:armhf 3.0.22-1~deb12u2",
+      "upgrade_from_theab1": true
+    },
+    {
+      "system": "Debian GNU/Linux 13 (trixie)",
+      "openssl": "libssl3t64:armhf 3.5.10-1~deb13u1",
+      "upgrade_from_theab1": false
+    }
+  ]
+}

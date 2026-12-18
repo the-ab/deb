@@ -30,7 +30,7 @@ Anschließend `sudo apt update` ausführen. Komponente und Architektur passend z
 
 ## Proxmox Backup Client 4.2.15
 
-Für Ubuntu 22.04 LTS auf ARMv7 (`armhf`, z. B. ODROID-XU4) gibt es einen inoffiziellen Build von the-ab. Nach Einrichtung des Archivschlüssels diesen Eintrag in `/etc/apt/sources.list.d/the-ab-pbs-client.sources` speichern.
+Die inoffizielle Paketrevision `4.2.15-1+theab2` für ARMv7 (`armhf`, z. B. ODROID-XU4) unterstützt Ubuntu 22.04, 24.04 und 26.04 LTS sowie Debian 12 und 13. Nach Einrichtung des Archivschlüssels diesen Eintrag in `/etc/apt/sources.list.d/the-ab-pbs-client.sources` speichern.
 
 ```text
 Types: deb
@@ -48,7 +48,7 @@ type -a proxmox-backup-client
 /usr/bin/proxmox-backup-client version
 ```
 
-Das Paket enthält den Client und `pxar` für Backup und Wiederherstellung. Die FUSE-Befehle `mount`, `map` und `unmap` entfallen auf Jammy. Bei früherer manueller Installation die Pfade in Skripten und Cronjobs prüfen. Eine ältere Datei in `/usr/local/bin` kann Vorrang haben. [Build und Quellen](https://github.com/the-ab/deb/tree/main/packaging/proxmox-backup-client).
+Das Paket enthält den Client und `pxar` für Backup und Wiederherstellung. Die FUSE-Befehle `mount`, `map` und `unmap` entfallen bei diesem Build. Wer `theab1` bereits über APT installiert hat, erhält die neue Revision mit `sudo apt update` und `sudo apt upgrade`. Bei früherer manueller Installation die Pfade in Skripten und Cronjobs prüfen. Eine ältere Datei in `/usr/local/bin` kann Vorrang haben. [Build und Quellen](https://github.com/the-ab/deb/tree/main/packaging/proxmox-backup-client).
 
 ## BorgBackup
 

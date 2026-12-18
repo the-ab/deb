@@ -1,0 +1,34 @@
+Package: proxmox-backup-client
+Version: 4.2.15-1+theab1
+Section: admin
+Priority: optional
+Architecture: armhf
+Maintainer: the-ab <the-ab@users.noreply.github.com>
+Installed-Size: 11820
+Depends: libc6 (>= 2.34), libgcc-s1, libacl1, libcrypt1, libssl3, libuuid1, libzstd1, ca-certificates
+Homepage: https://pbs.proxmox.com/
+Description: Proxmox Backup client and pxar for Ubuntu Jammy ARMv7
+ Unofficial the-ab build with 64-bit archive offsets for backup and restore.
+ The FUSE mount and map commands are omitted on this platform.
+Filename: pool/pbs-client/proxmox-backup-client_4.2.15-1+theab1_armhf.deb
+Size: 2639636
+SHA256: a53270f37c1c1dcf12a4a48d0bdb370ab4f9272bfd7679f75d8024c4b102e9f9
+SHA512: aa9f6ac2d09fad72884c354ad1aeb4545cc1483ef7103538cb66a2afd62221e8238407695e8343093e7f5ab851d23bd1ccf4e218aeca5ebe4e1d16dd4f3789df
+
+Package: proxmox-backup-client
+Version: 4.2.15-1+theab2
+Section: admin
+Priority: optional
+Architecture: armhf
+Maintainer: the-ab <the-ab@users.noreply.github.com>
+Installed-Size: 11820
+Depends: libc6 (>= 2.34), libgcc-s1, libacl1, libcrypt1, libssl3 | libssl3t64, libuuid1, libzstd1, ca-certificates
+Homepage: https://pbs.proxmox.com/
+Description: Proxmox Backup client and pxar for Debian and Ubuntu on ARMv7
+ Unofficial the-ab build with 64-bit archive offsets for backup and restore.
+ This build omits the FUSE mount, map and unmap commands.
+Filename: pool/pbs-client/proxmox-backup-client_4.2.15-1+theab2_armhf.deb
+Size: 2642744
+SHA256: 71de7bdf33096d7055322ddb43bd333f92d88202dc5aa0c800ab6d5b20413049
+SHA512: 5e5532636500906e7c348bffb9b0028ee9bfac39db47c4892399e8812f3b4bb8e714b970a93e3f14c1edda68313be5ecaafd8183df42ebd3c7a1e1e919b4cb52
+

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
-export SOURCE_DATE_EPOCH=1797598800 LC_ALL=C
-v=4.2.15-1+theab1
+export SOURCE_DATE_EPOCH=1797619500 LC_ALL=C
+v=4.2.15-1+theab2
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 docs="$stage/usr/share/doc/proxmox-backup-client"
@@ -19,13 +19,14 @@ done
 cp src/proxmox-backup/debian/copyright "$docs/copyright"
 cp AGPL-3.0 "$docs/AGPL-3.0"
 cat > "$docs/README.Debian" <<'TXT'
-Unofficial ARMv7 client for Ubuntu 22.04 (armhf), built by the-ab.
+Unofficial the-ab ARMv7 (armhf) build for Ubuntu 22.04, 24.04 and 26.04 LTS
+and Debian 12 and 13. APT selects the system OpenSSL 3 library.
 64-bit file offsets, timestamps and archive byte counters. No FUSE
-mount, map or unmap commands on Jammy. Use backup, restore and pxar.
+mount, map or unmap commands in this build. Use backup, restore and pxar.
 No server, scheduler or embedded runtime is installed.
 Check PATH for an existing manual installation, especially /usr/local/bin.
 Corresponding source, dependency licenses and build scripts
-https://the-ab.github.io/deb/sources/pbs-client/proxmox-backup-client_4.2.15-1+theab1.tar.xz
+https://the-ab.github.io/deb/sources/pbs-client/proxmox-backup-client_4.2.15-1+theab2.tar.xz
 https://github.com/the-ab/deb/tree/main/packaging/proxmox-backup-client
 TXT
 python3 - "$docs" <<'PY'
@@ -47,12 +48,13 @@ Priority: optional
 Architecture: armhf
 Maintainer: the-ab <the-ab@users.noreply.github.com>
 Installed-Size: $(du -sk "$stage/usr"|cut -f1)
-Depends: libc6 (>= 2.34), libgcc-s1, libacl1, libcrypt1, libssl3, libuuid1, libzstd1, ca-certificates
+Depends: libc6 (>= 2.34), libgcc-s1, libacl1, libcrypt1, libssl3 | libssl3t64, libuuid1, libzstd1, ca-certificates
 Homepage: https://pbs.proxmox.com/
-Description: Proxmox Backup client and pxar for Ubuntu Jammy ARMv7
+Description: Proxmox Backup client and pxar for Debian and Ubuntu on ARMv7
  Unofficial the-ab build with 64-bit archive offsets for backup and restore.
- The FUSE mount and map commands are omitted on this platform.
+ This build omits the FUSE mount, map and unmap commands.
 EOF
+chmod 0644 "$docs"/* "$stage/DEBIAN/control"
 chmod 0755 "$stage" "$stage/DEBIAN"
 dpkg-deb --root-owner-group -Zxz -z6 --build "$stage" "proxmox-backup-client_${v}_armhf.deb"
 sha256sum "proxmox-backup-client_${v}_armhf.deb"

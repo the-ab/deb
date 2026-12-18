@@ -23,5 +23,5 @@
     ]
   },
   "public_url": "https://the-ab.github.io/deb/",
-  "publication": "Signed APT archive for shared, ODROID-U3, NAS Manager BorgBackup and Proxmox Backup Client packages. Per-publication manifests record package provenance."
+  "publication": "Signed APT archive for shared, ODROID-U3, NAS Manager, BorgBackup and Proxmox Backup Client packages. Per-publication manifests record package provenance."
 }

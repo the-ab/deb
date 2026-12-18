@@ -1,6 +1,11 @@
-# Proxmox Backup client for Ubuntu Jammy armhf
+# Proxmox Backup client for Debian and Ubuntu armhf
 
 Unofficial the-ab package for ARMv7 hard-float systems such as the ODROID-XU4.
+Revision `4.2.15-1+theab2` targets Ubuntu 22.04, 24.04 and 26.04 LTS
+and Debian 12 and 13. The package accepts either `libssl3` or `libssl3t64`
+from the target system. Existing installations of theab1 on Jammy or
+Bookworm can use the regular APT upgrade path.
+
 The binaries are built from upstream Proxmox Backup v4.2.15. This package
 installs /usr/bin/proxmox-backup-client and /usr/bin/pxar. A manually
 installed binary in /usr/local/bin may take precedence. Check with
@@ -8,9 +13,9 @@ installed binary in /usr/local/bin may take precedence. Check with
 
 ## Build from the matching source archive
 
-Unpack [the complete source bundle](https://the-ab.github.io/deb/sources/pbs-client/proxmox-backup-client_4.2.15-1+theab1.tar.xz)
+Unpack [the complete source bundle](https://the-ab.github.io/deb/sources/pbs-client/proxmox-backup-client_4.2.15-1+theab2.tar.xz)
 in a fresh directory on an amd64 Linux builder. Verify its SHA256 against
-the [publication manifest](../../publications/pbs-client-4.2.15-1+theab1.json).
+the [publication manifest](../../publications/pbs-client-4.2.15-1+theab2.json).
 From the extracted directory run
 
 ```sh
@@ -34,7 +39,7 @@ No files from a previous binary installation are needed.
   where a single in-memory buffer has a 32-bit length.
 - Retain the pxar catalog accessor directly. Omit mount, map and unmap because
   Jammy's libfuse uses the older time ABI. Backup, restore and local pxar
-  commands use the native Jammy libraries, including OpenSSL 3.
+  commands use the target system's libraries, including OpenSSL 3.
 - No cron entry, configuration, keys, server or private library tree is installed.
 
 Source modifications are provided under AGPL-3.0-or-later for Proxmox code
