@@ -1,0 +1,17 @@
+Package: proxmox-backup-client
+Version: 4.2.15-1+theab1
+Section: admin
+Priority: optional
+Architecture: armhf
+Maintainer: the-ab <the-ab@users.noreply.github.com>
+Installed-Size: 11820
+Depends: libc6 (>= 2.34), libgcc-s1, libacl1, libcrypt1, libssl3, libuuid1, libzstd1, ca-certificates
+Homepage: https://pbs.proxmox.com/
+Description: Proxmox Backup client and pxar for Ubuntu Jammy ARMv7
+ Unofficial the-ab build with 64-bit archive offsets for backup and restore.
+ The FUSE mount and map commands are omitted on this platform.
+Filename: pool/pbs-client/proxmox-backup-client_4.2.15-1+theab1_armhf.deb
+Size: 2639636
+SHA256: a53270f37c1c1dcf12a4a48d0bdb370ab4f9272bfd7679f75d8024c4b102e9f9
+SHA512: aa9f6ac2d09fad72884c354ad1aeb4545cc1483ef7103538cb66a2afd62221e8238407695e8343093e7f5ab851d23bd1ccf4e218aeca5ebe4e1d16dd4f3789df
+

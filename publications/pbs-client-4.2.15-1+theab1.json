@@ -1,0 +1,32 @@
+{
+  "component": "pbs-client",
+  "date": "2026-12-18",
+  "package": "proxmox-backup-client",
+  "version": "4.2.15-1+theab1",
+  "architecture": "armhf",
+  "target": "Ubuntu 22.04 LTS, ARMv7 hard-float",
+  "upstream": "https://git.proxmox.com/git/proxmox-backup.git",
+  "tag": "v4.2.15",
+  "revisions": {
+    "proxmox-backup": "bce28e9fd61111e422ce8c78da06405db5b387b1",
+    "proxmox": "cd1bb77a4bd944ee6af3877b954992e0ae0ff0b7",
+    "pxar": "091a8a382d0d6fc71025351fb35c51b1f3b0074d",
+    "proxmox-fuse": "ac99ac97f7c2eb7ab9ee6ec3b41034e68b1eca7d",
+    "pathpatterns": "5323cbe49ae5d592eb8a3fa2e215550e83dd7fba"
+  },
+  "license": "AGPL-3.0-or-later, dependency licenses in source bundle",
+  "source": "sources/pbs-client/proxmox-backup-client_4.2.15-1+theab1.tar.xz",
+  "source_sha256": "ce85eb47b7b204d88b27327a1cc2b0c21eabe406a68defc744a1f8a5e0c9ef12",
+  "binary": "pool/pbs-client/proxmox-backup-client_4.2.15-1+theab1_armhf.deb",
+  "binary_sha256": "a53270f37c1c1dcf12a4a48d0bdb370ab4f9272bfd7679f75d8024c4b102e9f9",
+  "build": "packaging/proxmox-backup-client",
+  "checks": [
+    "Offline build with locked dependencies. Both binary files match the initial tested build byte for byte.",
+    "Ubuntu 22.04.5 armhf via QEMU. Local pxar create, list and extract including a 4294967553-byte file, mtime in 2041, ACL, xattr, symlink and hard link.",
+    "Proxmox Backup Server 4.2.15 on isolated network. Full backup and restore above 4 GiB, byte comparison and separate encrypted round trip."
+  ],
+  "limitations": [
+    "Unofficial build without FUSE mount, map and unmap on Jammy.",
+    "Physical ODROID-XU4 not tested. No server, keys or scheduled tasks installed."
+  ]
+}

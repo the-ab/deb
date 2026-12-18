@@ -28,6 +28,28 @@ Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg
 
 Anschließend `sudo apt update` ausführen. Komponente und Architektur passend zum System wählen. Updates und Wiederherstellung für ODROID-U3 beschreibt die [Kernelupdate-Anleitung](https://github.com/the-ab/ODROID/blob/main/docs/KERNEL-UPDATES.de.md).
 
+## Proxmox Backup Client 4.2.15
+
+Für Ubuntu 22.04 LTS auf ARMv7 (`armhf`, z. B. ODROID-XU4) gibt es einen inoffiziellen Build von the-ab. Nach Einrichtung des Archivschlüssels diesen Eintrag in `/etc/apt/sources.list.d/the-ab-pbs-client.sources` speichern.
+
+```text
+Types: deb
+URIs: https://the-ab.github.io/deb/
+Suites: stable
+Components: pbs-client
+Architectures: armhf
+Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg
+```
+
+```sh
+sudo apt update
+sudo apt install proxmox-backup-client
+type -a proxmox-backup-client
+/usr/bin/proxmox-backup-client version
+```
+
+Das Paket enthält den Client und `pxar` für Backup und Wiederherstellung. Die FUSE-Befehle `mount`, `map` und `unmap` entfallen auf Jammy. Bei früherer manueller Installation die Pfade in Skripten und Cronjobs prüfen. Eine ältere Datei in `/usr/local/bin` kann Vorrang haben. [Build und Quellen](https://github.com/the-ab/deb/tree/main/packaging/proxmox-backup-client).
+
 ## BorgBackup
 
 BorgBackup **1.4.5** ist für `amd64`, `armhf` und `arm64` auf Debian 12
