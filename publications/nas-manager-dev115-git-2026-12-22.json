@@ -1,0 +1,274 @@
+{
+  "distribution": "stable",
+  "component": "nas-manager",
+  "setup_payload": "OpenPGP-encrypted installer source",
+  "supersedes_setup": "0.5.10~dev-98+git",
+  "setup_source_commit": "2e21381b6ab8b337eb894461e4e39155a16a6db9",
+  "packages": [
+    {
+      "package": "i915-sriov-dkms",
+      "version": "2026.11.05",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/i915-sriov-dkms_2026.11.05_amd64.deb",
+      "bytes": 2600528,
+      "sha256": "7f1f5c199e3c726cbd653983994c700079d87d99444ad6bd33214be32f11e3ed"
+    },
+    {
+      "package": "libldb2",
+      "version": "2:2.11.0+samba4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/libldb2_2.11.0+samba4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 181920,
+      "sha256": "3d114a18c7739309266d5bc7a7ba60715b2bf73ca33950d17a1217e6d9be632e"
+    },
+    {
+      "package": "liblxqt-globalkeys-ui2",
+      "version": "2.1.0-2+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/liblxqt-globalkeys-ui2_2.1.0-2+nas1_amd64.deb",
+      "bytes": 16252,
+      "sha256": "49d8bdd6ed0d3ae6ab174638929104093530f6ce42142fcd1c8a49c5873eb77f"
+    },
+    {
+      "package": "liblxqt-globalkeys2",
+      "version": "2.1.0-2+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/liblxqt-globalkeys2_2.1.0-2+nas1_amd64.deb",
+      "bytes": 40940,
+      "sha256": "8fbc3fd4c8119e4fe998a16f184df631d2dca0fcff9852c02b63b3d220bda83a"
+    },
+    {
+      "package": "libsmbclient0",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/libsmbclient0_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 101912,
+      "sha256": "fcd32c312a5c642342d195cd25547bf8d322969aed283d9888f9c0ce35344042"
+    },
+    {
+      "package": "libtalloc2",
+      "version": "2:2.6.0+samba4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/libtalloc2_2.6.0+samba4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 66316,
+      "sha256": "9a8d967f4983d6977088108ff3c5788204c3c33bb2b3aa327a5710210f7080a5"
+    },
+    {
+      "package": "libtdb1",
+      "version": "2:1.4.13+samba4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/libtdb1_1.4.13+samba4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 85548,
+      "sha256": "060ee892236e703cf7d3cf8a07f0fb065375c6b80f5417d8fba4aaa5330aea31"
+    },
+    {
+      "package": "libtevent0t64",
+      "version": "2:0.16.2+samba4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/libtevent0t64_0.16.2+samba4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 80712,
+      "sha256": "55f0fe1883dd1795b54d99134214adc9fa8d07ee6039af57fe07b525dc8b2b85"
+    },
+    {
+      "package": "libwbclient0",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/libwbclient0_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 74368,
+      "sha256": "14ebae5b0d2dfebf67cd72b560d96ed84245b84c641c68dc34d5844376063503"
+    },
+    {
+      "package": "linux-headers-6.18.64-nas-manager-lts",
+      "version": "6.18.64-1+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/linux-headers-6.18.64-nas-manager-lts_6.18.64-1+nas1_amd64.deb",
+      "bytes": 10294584,
+      "sha256": "7c1db2c0529d6dfaf1e6e81a770f05fa3be7a564409cfcc6d7ea808463a5603c"
+    },
+    {
+      "package": "linux-image-6.18.64-nas-manager-lts",
+      "version": "6.18.64-1+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/linux-image-6.18.64-nas-manager-lts_6.18.64-1+nas1_amd64.deb",
+      "bytes": 171071944,
+      "sha256": "d9644e849ad20904efa8dd0a454238478bad0752cee762d10a28b97f8e99d5a9"
+    },
+    {
+      "package": "mdadm",
+      "version": "4.6-3~bpo13+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/mdadm_4.6-3-bpo13+nas1_amd64.deb",
+      "bytes": 452624,
+      "sha256": "e88eb6756825d0dd7c6382a8566ccb650bbefe72c218ff5dfd26fb0dcbdb47f7"
+    },
+    {
+      "package": "nas-manager-i915-dkms-compat",
+      "version": "2026.11.05-1",
+      "architecture": "all",
+      "path": "pool/nas-manager/nas-manager-i915-dkms-compat_2026.11.05-1_all.deb",
+      "bytes": 1700,
+      "sha256": "f05e83d715573b19a8e28be4f1edc92cbcfe080d806356c60397ed1eadc87d1a"
+    },
+    {
+      "package": "nas-manager-igpu-guest",
+      "version": "1:0.5.10~dev-2",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/nas-manager-igpu-guest_0.5.10-dev-2_amd64.deb",
+      "bytes": 872,
+      "sha256": "d6f313bf44093d9fa09da365125ebdaf7c30764d620c4487046508f19a3d1983"
+    },
+    {
+      "package": "nas-manager-igpu-host",
+      "version": "1:0.5.10~dev-2",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/nas-manager-igpu-host_0.5.10-dev-2_amd64.deb",
+      "bytes": 790,
+      "sha256": "11a458f754ca88a3180c3ecd36d34dbcb6784a1de46eb592958da57dc1a43ce2"
+    },
+    {
+      "package": "nas-manager-pmxcfs-libqb",
+      "version": "2.0.8-2+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/nas-manager-pmxcfs-libqb_2.0.8-2+nas1_amd64.deb",
+      "bytes": 66840,
+      "sha256": "82eabe177418a8b12970960c80c153ce7329c3d42acd142f413031cb20e04980"
+    },
+    {
+      "package": "nas-manager-setup",
+      "version": "0.5.10~dev-115+git",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/nas-manager-setup_0.5.10-dev-115_git_amd64.deb",
+      "bytes": 35243030,
+      "sha256": "11dee940d0a9ef566618882865f57e87c705a59a2e805d5beed4ee6be8b0632a"
+    },
+    {
+      "package": "python3-ldb",
+      "version": "2:2.11.0+samba4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/python3-ldb_2.11.0+samba4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 80436,
+      "sha256": "b0940129b0e01924fa6d0db6ab35fb8bc589ca0c05f59dfacee38094e606f1c3"
+    },
+    {
+      "package": "python3-samba",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/python3-samba_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 2871628,
+      "sha256": "9dd8744d7b56c47da4cb0d40db6405df38300f169ebff7610e8deab52dc331f7"
+    },
+    {
+      "package": "python3-talloc",
+      "version": "2:2.6.0+samba4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/python3-talloc_2.6.0+samba4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 55480,
+      "sha256": "9287675a56332a749a31230431a2591f3ecb7eedb142be04eb95daed0308d408"
+    },
+    {
+      "package": "python3-tdb",
+      "version": "2:1.4.13+samba4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/python3-tdb_1.4.13+samba4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 57340,
+      "sha256": "a598f1517844ccbd98af196c53cc2ddea8fe4e83d5c6038f1c9f94ac86e6d498"
+    },
+    {
+      "package": "samba-common-bin",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/samba-common-bin_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 1340820,
+      "sha256": "b7440c2a6185eea34603880dff87b6c237e9c71fbe620ac095156269374babc6"
+    },
+    {
+      "package": "samba-common",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "all",
+      "path": "pool/nas-manager/samba-common_4.22.11+dfsg-0+deb13u3+nas1_all.deb",
+      "bytes": 68724,
+      "sha256": "caf8051bf7dbef63089755e8b24741b8fe8d2cbdd910a0b1486f2cb3d5313ad6"
+    },
+    {
+      "package": "samba-libs",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/samba-libs_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 6048800,
+      "sha256": "eff2285ea357482b34049f924e80755c436bd9d1bc0a8c2d57b39c0bd4bffa00"
+    },
+    {
+      "package": "samba-vfs-modules",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/samba-vfs-modules_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 49100,
+      "sha256": "6b92419e5b6a25e796e55015d5d2b61de608365ae8c3d3306529cd6ff70cfeb5"
+    },
+    {
+      "package": "samba",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/samba_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 1339212,
+      "sha256": "5a75da0ba7899fbc56db539216e63b4d5f62772e7c99faffb09bc6991a717922"
+    },
+    {
+      "package": "smbclient",
+      "version": "2:4.22.11+dfsg-0+deb13u3+nas1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/smbclient_4.22.11+dfsg-0+deb13u3+nas1_amd64.deb",
+      "bytes": 505448,
+      "sha256": "97e1c62f34e36625b1a93e47fbe670d11f660da785f524b239d461b336bbc006"
+    },
+    {
+      "package": "xorgxrdp",
+      "version": "1:0.10.5-2~bpo13+1",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/xorgxrdp_0.10.5-2-bpo13+1_amd64.deb",
+      "bytes": 67892,
+      "sha256": "2315807b717d53154d8b190c9991ef1e04bd7979c3a6986ba636f5ecec44f3cb"
+    },
+    {
+      "package": "xrdp",
+      "version": "0.10.7-1~bpo13+1+nas3",
+      "architecture": "amd64",
+      "path": "pool/nas-manager/xrdp_0.10.7-1-bpo13+1+nas3_amd64.deb",
+      "bytes": 656348,
+      "sha256": "1069d643d27589f7125d0795892d62cf4db74585d1bd8748501d80b80d051890"
+    }
+  ],
+  "corresponding_sources": {
+    "linux": [
+      "https://github.com/the-ab/deb/releases/download/nas-manager-dependencies-2026-11-22/linux-6.18.64.tar.xz",
+      "https://github.com/the-ab/deb/releases/download/nas-manager-dependencies-2026-11-22/linux-6.18.64.tar.sign",
+      "https://github.com/the-ab/deb/releases/download/nas-manager-dependencies-2026-11-22/kernel.config",
+      "https://github.com/the-ab/deb/releases/download/nas-manager-dependencies-2026-11-22/build-kernel.sh"
+    ],
+    "i915-sriov-dkms": "https://github.com/the-ab/deb/releases/download/nas-manager-dependencies-2026-11-22/i915-sriov-dkms_2026.11.05-source.tar.xz",
+    "mdadm": {
+      "source_package": "mdadm",
+      "debian_version": "4.6-3",
+      "url": "https://snapshot.debian.org/package/mdadm/4.6-3/",
+      "sha256": {
+        "mdadm_4.6-3.dsc": "7b75c97a9dc7e3bd154f97c4c506ad8f210b1e2fe005adc6bdc649d22217752d",
+        "mdadm_4.6-3.debian.tar.xz": "53e97c32a6ce33be6d0e4884589dd6a19f57ee4ff54812096b00d9bf7361c176",
+        "mdadm_4.6.orig.tar.xz": "42d089a9a27f5ce8fb3a0ecf8f48b489ceae70c374e6ea79bc279a78ced72525"
+      },
+      "backport_packaging_changes": "Rebuild for Debian 13 with debhelper-compat 13 and a changelog entry for 4.6-3~bpo13+nas1."
+    },
+    "dependency_sources": {
+      "url": "https://github.com/the-ab/deb/releases/download/nas-manager-dependencies-2026-11-22/nas-manager-dev115-dependencies-source.tar",
+      "sha256": "6e4ac1d7507d414b69d1401c6c9dd422385f27b3e1903ce4ad9722b1b3d428b7",
+      "bytes": 29777920,
+      "directories": {
+        "samba": "2:4.22.11+dfsg-0+deb13u3+nas1",
+        "xrdp": "0.10.7-1~bpo13+1+nas3",
+        "xorgxrdp": "1:0.10.5-2~bpo13+1",
+        "libqb": "nas-manager-pmxcfs-libqb 2.0.8-2+nas1",
+        "lxqt": "lxqt-globalkeys 2.1.0-2+nas1",
+        "i915": "nas-manager-i915-dkms-compat 2026.11.05-1"
+      }
+    }
+  }
+}
