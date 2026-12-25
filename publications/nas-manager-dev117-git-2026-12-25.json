@@ -2,8 +2,8 @@
   "distribution": "stable",
   "component": "nas-manager",
   "setup_payload": "OpenPGP-encrypted installer source",
-  "supersedes_setup": "0.5.10~dev-98+git",
-  "setup_source_commit": "2e21381b6ab8b337eb894461e4e39155a16a6db9",
+  "supersedes_setup": "0.5.10~dev-115+git",
+  "setup_source_commit": "c6bca8bbf3621b5b52dae771aed3a9b5bcabd6a5",
   "packages": [
     {
       "package": "i915-sriov-dkms",
@@ -135,11 +135,11 @@
     },
     {
       "package": "nas-manager-setup",
-      "version": "0.5.10~dev-115+git",
+      "version": "0.5.10~dev-117+git",
       "architecture": "amd64",
-      "path": "pool/nas-manager/nas-manager-setup_0.5.10-dev-115_git_amd64.deb",
-      "bytes": 35243030,
-      "sha256": "11dee940d0a9ef566618882865f57e87c705a59a2e805d5beed4ee6be8b0632a"
+      "path": "pool/nas-manager/nas-manager-setup_0.5.10-dev-117_git_amd64.deb",
+      "bytes": 35846406,
+      "sha256": "23b35621f76a4bcd681a459e1c994ba28422d711b4e953179556446c8448be92"
     },
     {
       "package": "python3-ldb",
