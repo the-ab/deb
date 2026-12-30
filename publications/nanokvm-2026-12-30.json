@@ -1,0 +1,65 @@
+{
+  "distribution": "stable",
+  "component": "nanokvm",
+  "date": "2026-12-30",
+  "architecture": "riscv64",
+  "target": "Updates for an existing compatible NanoKVM Lite or Full SD20 system",
+  "upstream_application": "https://github.com/sipeed/NanoKVM/tree/509a22f6bd94af85bca264d37f2fab70763b60e3",
+  "packages": [
+    {
+      "package": "nanokvm-console",
+      "version": "1.0.0~rc.10-1",
+      "path": "pool/nanokvm/nanokvm-console_1.0.0~rc.10-1_riscv64.deb",
+      "bytes": 6965896,
+      "sha256": "ba58920c3ae77495aa88e51300f34160adc71c06db7e3278d5e97e85d96d7fc1",
+      "source": {
+        "path": "sources/nanokvm/nanokvm-console-1.0.0-rc.10.tar.xz",
+        "bytes": 610052,
+        "sha256": "99891df53bd468641aac2c880feb74b1c6483a4cc2b8386694314dff8f9cd7d9"
+      },
+      "source_url": "https://the-ab.github.io/deb/sources/nanokvm/nanokvm-console-1.0.0-rc.10.tar.xz",
+      "matched_rebuild": true
+    },
+    {
+      "package": "nanokvm-platform",
+      "version": "1466-2",
+      "path": "pool/nanokvm/nanokvm-platform_1466-2_riscv64.deb",
+      "bytes": 14996,
+      "sha256": "a5c04b6cceab4061aba405ff040dc94c77ff02dd616df47e5193a85038795540",
+      "source": {
+        "path": "sources/nanokvm/nanokvm-platform-1466-2.tar.xz",
+        "bytes": 14964,
+        "sha256": "989671fe7e7f72f667321215f8e3327a0a585e81077cbbb68925d0486ce87d38"
+      },
+      "source_url": "https://the-ab.github.io/deb/sources/nanokvm/nanokvm-platform-1466-2.tar.xz",
+      "matched_rebuild": true
+    }
+  ],
+  "support_files": [
+    {
+      "path": "sources/nanokvm/GPL-3.0.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "sources/nanokvm/go-notices.txt",
+      "bytes": 99680,
+      "sha256": "8463ff71668cf4b6cd251a9466d9f2be8e3f4e3cba5cfcdcccc4a5a53437b7e5"
+    },
+    {
+      "path": "sources/nanokvm/nanokvm-public.pref",
+      "bytes": 269,
+      "sha256": "eb0dcdbee7db29a785c2634d0e8a3564f9cc4b473bf70b753a8558412d63fb4b"
+    },
+    {
+      "path": "sources/nanokvm/nanokvm-public.sources",
+      "bytes": 152,
+      "sha256": "493383c530d97b674fd718995201b372aba0ccffcdc1b1a03c1294e64d8d6a80"
+    },
+    {
+      "path": "sources/nanokvm/web-notices.json",
+      "bytes": 231590,
+      "sha256": "52380bf9ba2d81241458b6b0d6dd0ac192a70237c792a30b248cf6679b2d99f5"
+    }
+  ]
+}

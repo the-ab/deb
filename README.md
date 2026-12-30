@@ -28,6 +28,20 @@ Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg
 
 Run `sudo apt update`. Select the component and architecture for your system. For ODROID-U3 updates and recovery, see the [kernel update guide](https://github.com/the-ab/ODROID/blob/main/docs/KERNEL-UPDATES.md).
 
+## NanoKVM Lite and Full
+
+Use `nanokvm-console` and `nanokvm-platform` on existing compatible `riscv64` SD20 systems. Updating the console briefly restarts it. The kernel, video drivers, firmware and SD image are separate. On isolated networks keep the internal source.
+
+For direct HTTPS access, also install the archive key verified above at `/etc/apt/keyrings/the-ab-nanokvm.gpg`. The console (1.0.0-rc.10 or later) expects that path and the following files. Configure only one NanoKVM source.
+
+- Save the [Deb822 source](sources/nanokvm/nanokvm-public.sources) as `/etc/apt/sources.list.d/nanokvm.sources`.
+- Save the [APT preferences](sources/nanokvm/nanokvm-public.pref) as `/etc/apt/preferences.d/nanokvm.pref`.
+
+Run `sudo apt update` and check `apt policy nanokvm-console nanokvm-platform`. Upgrade with `sudo apt install --only-upgrade nanokvm-console nanokvm-platform`.
+
+[Console source](sources/nanokvm/nanokvm-console-1.0.0-rc.10.tar.xz) · [Platform source](sources/nanokvm/nanokvm-platform-1466-2.tar.xz) · [Console GPLv3](sources/nanokvm/GPL-3.0.txt) · [Go notices](sources/nanokvm/go-notices.txt) · [Web notices](sources/nanokvm/web-notices.json) · [Checksums](publications/nanokvm-2026-12-30.json)
+
+
 ## Proxmox Backup Client 4.2.15
 
 Unofficial the-ab build `4.2.15-1+theab2` for Ubuntu 22.04, 24.04 and 26.04 LTS and Debian 12 and 13 on ARMv7 (`armhf`, including ODROID-XU4). After installing the archive key, save the following as `/etc/apt/sources.list.d/the-ab-pbs-client.sources`.

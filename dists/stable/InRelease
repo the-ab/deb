@@ -5,9 +5,9 @@ Origin: the-ab
 Label: the-ab packages
 Suite: stable
 Codename: stable
-Date: Fri, 25 Dec 2026 22:38:11 +0000
-Architectures: amd64 arm64 armhf i386
-Components: main u3 nas-manager borgbackup pbs-client
+Date: Wed, 30 Dec 2026 18:32:04 +0000
+Architectures: amd64 arm64 armhf i386 riscv64
+Components: main u3 nas-manager borgbackup pbs-client nanokvm
 Acquire-By-Hash: yes
 Description: Signed packages maintained by the-ab
 SHA256:
@@ -23,6 +23,10 @@ SHA256:
  2c36e452eab0c418fbd8c227e6566cbbf41f1f00803c3b10ba22c0c1fb2f2c31 448 main/binary-amd64/Packages.xz
  ad88ff95848e137641fa90c5be017574c3288e0a3aed1a3636a27a9fd425f69e 537 main/binary-armhf/Packages
  2c36e452eab0c418fbd8c227e6566cbbf41f1f00803c3b10ba22c0c1fb2f2c31 448 main/binary-armhf/Packages.xz
+ ad88ff95848e137641fa90c5be017574c3288e0a3aed1a3636a27a9fd425f69e 537 main/binary-riscv64/Packages
+ 2c36e452eab0c418fbd8c227e6566cbbf41f1f00803c3b10ba22c0c1fb2f2c31 448 main/binary-riscv64/Packages.xz
+ 516fad864d5b571ae83eef826eeec56c30cc46b991bc4bed2d3824baeb7bc37c 1346 nanokvm/binary-riscv64/Packages
+ d8966b2ea3f9eab0281f7cb9bfaec1184b0d99275140a5a048443fc43ac10d75 804 nanokvm/binary-riscv64/Packages.xz
  e4c53f6c001f30c05d3e7ba609063801291dbd752f0fc1814c34a10c27711a6a 31818 nas-manager/binary-amd64/Packages
  ae84774f7b5caec91cb1e361913ab7d1d8b6bb0ba38eba4a225c112a4dbe622f 8908 nas-manager/binary-amd64/Packages.xz
  d849224114d115307271f807ad3c5da75c9af4c89c669e94d23f500be904ad61 1672 pbs-client/binary-armhf/Packages
@@ -42,6 +46,10 @@ SHA512:
  17d3679e045a215c875f2ae317ad0df2bfd0808590112fd4362ff76f35cfda6bb5bf766fa40d623cda8947fe58f67d631628d9920cd546b41f89ef1e57b50dad 448 main/binary-amd64/Packages.xz
  32717a222b81c24c88372e1026984b818d3b5975f4f40cff617fa297accb6a48be0708a0097218ddffb308ada7ad599a6a4bc21b882ba60d58921f64646c5cbc 537 main/binary-armhf/Packages
  17d3679e045a215c875f2ae317ad0df2bfd0808590112fd4362ff76f35cfda6bb5bf766fa40d623cda8947fe58f67d631628d9920cd546b41f89ef1e57b50dad 448 main/binary-armhf/Packages.xz
+ 32717a222b81c24c88372e1026984b818d3b5975f4f40cff617fa297accb6a48be0708a0097218ddffb308ada7ad599a6a4bc21b882ba60d58921f64646c5cbc 537 main/binary-riscv64/Packages
+ 17d3679e045a215c875f2ae317ad0df2bfd0808590112fd4362ff76f35cfda6bb5bf766fa40d623cda8947fe58f67d631628d9920cd546b41f89ef1e57b50dad 448 main/binary-riscv64/Packages.xz
+ 2b0d3c5718e8b6113f06409a8f6f2b7da95f9bf57890ba22b39da433b4b607b384736a59ac8ea58af8433d765355e91138ad27869e23a89d360ca9b3fdd2457b 1346 nanokvm/binary-riscv64/Packages
+ d8c6daec79a81ad525d4b665e0034f97e64a3613f3dd4e5ecc8832e67949f881f115ede6f8f29957b72a62cb08cc138e50bca1e6aecde8d94fdf0ff2827c2275 804 nanokvm/binary-riscv64/Packages.xz
  89dc39c3897f03353df488e4836482ac6b7403517408056048d43cf0917479025636513297e8d80b9bab58e20dbbe2cf231ca51f76863680cece81b97754d778 31818 nas-manager/binary-amd64/Packages
  945791f37338e7c58cf6dae77e0d13db8cee26eacea41b1c0722cb7104fc1cce97f0219c94965a461402e6d005ec1b5e1e48eb9c0cc7f2a0ac2f98bdc993fa3e 8908 nas-manager/binary-amd64/Packages.xz
  ce84463da70ffd270b157538d335c3195dfb8bc31009d2c158f56c33e9fa3a150eb845a0a2881f7c217548da0bee0e538d6013ab6817f245f58e0b1eac975a5d 1672 pbs-client/binary-armhf/Packages
@@ -50,8 +58,8 @@ SHA512:
  ab8ca197fb7d802d4ff51a66e4d78b1928ad328bcec175dd1458a6331a2b2cc962484c3fbb99020ea046904507531413b54bf2ab0a45ca57e2c7342c7d6cd3b2 1380 u3/binary-armhf/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQToU0bKJGHh+kWsfHzYW8CQSXzouQUCay7wUwAKCRDYW8CQSXzo
-uSmfAP0YqwKvjUaiGAevJloZlrQcG10glHfGUcqzDkqP1q4kBQEA6DwU3A5s0riE
-U10kKnv90NGx/eahlbNp+iYKKxDQYQY=
-=7oSZ
+iHUEARYIAB0WIQToU0bKJGHh+kWsfHzYW8CQSXzouQUCazVOJAAKCRDYW8CQSXzo
+uYXFAP9HKC2ofw3Zcxs+LYg4lwBSvh0l7C92K7yX2a5wDlG72gD/WXpkJPi+whlK
+Wfoxqx0WWUq7mXIACvdMUXG/RvSh0gQ=
+=FUum
 -----END PGP SIGNATURE-----

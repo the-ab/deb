@@ -4,7 +4,8 @@
   "components": {
     "main": [
       "armhf",
-      "amd64"
+      "amd64",
+      "riscv64"
     ],
     "u3": [
       "armhf"
@@ -20,8 +21,11 @@
     ],
     "pbs-client": [
       "armhf"
+    ],
+    "nanokvm": [
+      "riscv64"
     ]
   },
   "public_url": "https://the-ab.github.io/deb/",
-  "publication": "Signed APT archive for shared, ODROID-U3, NAS Manager, BorgBackup and Proxmox Backup Client packages. Per-publication manifests record package provenance."
+  "publication": "Signed APT archive for shared, ODROID-U3, NAS Manager, BorgBackup, NanoKVM and Proxmox Backup Client packages. Per-publication manifests record package provenance."
 }

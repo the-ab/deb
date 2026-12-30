@@ -25,7 +25,7 @@
 <body>
   <header>
     <h1>the-ab APT-Repository</h1>
-    <p>Signierte Paketquelle für Proxmox Backup Client, BorgBackup, ODROID-U3 und NAS Manager.</p>
+    <p>Signierte Paketquelle für Proxmox Backup Client, BorgBackup, ODROID-U3, NanoKVM und NAS Manager.</p>
     <nav aria-label="Dokumentation und Downloads">
       <a href="the-ab-archive-keyring.gpg">Öffentlicher Archivschlüssel</a>
       <a href="https://github.com/the-ab/deb/blob/main/README.de.md">Anleitung</a>
@@ -35,6 +35,15 @@
   </header>
 
   <main>
+    <section aria-labelledby="nanokvm">
+      <h2 id="nanokvm">NanoKVM Lite und Full</h2>
+      <p>Updates für vorhandene SD20-Systeme mit <code>riscv64</code>. Die Komponente <code>nanokvm</code> enthält die Konsole 1.0.0-rc.10 und die Plattform 1466-2.</p>
+      <p><a href="https://github.com/the-ab/deb/blob/main/README.de.md#nanokvm-lite-und-full">Einrichtung</a>
+        · <a href="sources/nanokvm/nanokvm-console-1.0.0-rc.10.tar.xz">App-Quellen mit Lizenzhinweisen</a>
+        · <a href="sources/nanokvm/nanokvm-platform-1466-2.tar.xz">Plattform-Quellen</a>
+        · <a href="publications/nanokvm-2026-12-30.json">Prüfsummen</a></p>
+    </section>
+
     <section aria-labelledby="pbs-client">
       <h2 id="pbs-client">Proxmox Backup Client</h2>
       <p>Inoffizielle Revision <code>4.2.15-1+theab2</code> für Ubuntu 22.04, 24.04 und 26.04 LTS sowie Debian 12 und 13 auf ARMv7 (<code>armhf</code>), etwa dem ODROID-XU4.
@@ -82,9 +91,11 @@ Signed-By: /usr/share/keyrings/the-ab-archive-keyring.gpg</code></pre>
       <h2 id="archive">Archivkomponenten</h2>
       <dl>
         <dt><code>main</code></dt>
-        <dd>Gemeinsamer Archivschlüssel für <code>amd64</code> und <code>armhf</code></dd>
+        <dd>Gemeinsamer Archivschlüssel für <code>amd64</code>, <code>armhf</code> und <code>riscv64</code></dd>
         <dt><code>u3</code></dt>
         <dd>ODROID-U3-Kernel und Werkzeuge für <code>armhf</code></dd>
+        <dt><code>nanokvm</code></dt>
+        <dd>Konsole und Systemdienste für <code>riscv64</code></dd>
         <dt><code>nas-manager</code></dt>
         <dd>NAS-Manager-Pakete für <code>amd64</code></dd>
         <dt><code>pbs-client</code></dt>

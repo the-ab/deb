@@ -1,0 +1,11 @@
+Package: nanokvm-console nanokvm-capture nanokvm-platform
+Pin: release o=the-ab,n=stable,c=nanokvm
+Pin-Priority: 500
+
+Package: nanokvm-kernel
+Pin: release o=the-ab,n=stable,c=nanokvm
+Pin-Priority: 1
+
+Package: *
+Pin: release o=the-ab,n=stable,c=nanokvm
+Pin-Priority: -1

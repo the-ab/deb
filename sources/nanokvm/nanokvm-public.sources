@@ -1,0 +1,6 @@
+Types: deb
+URIs: https://the-ab.github.io/deb
+Suites: stable
+Components: nanokvm
+Architectures: riscv64
+Signed-By: /etc/apt/keyrings/the-ab-nanokvm.gpg
