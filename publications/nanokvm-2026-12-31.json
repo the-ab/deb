@@ -39,17 +39,6 @@
       ]
     },
     {
-      "package": "nanokvm-console",
-      "version": "1.0.0~rc.12-1+doc1",
-      "role": "previous",
-      "path": "pool/nanokvm/nanokvm-console_1.0.0~rc.12-1+doc1_riscv64.deb",
-      "bytes": 8894394,
-      "sha256": "df746b6aaacd2964f7c04c6e59d46f88270814f20e88a2a68f4ace07ef1498ef",
-      "source_paths": [
-        "sources/nanokvm/nano-source-1517-rc12.tar.xz"
-      ]
-    },
-    {
       "package": "nanokvm-kernel",
       "version": "6.18.60+nanokvm1517-2",
       "role": "previous",
@@ -75,7 +64,7 @@
     {
       "package": "nanokvm-console",
       "version": "1.0.0~rc.13-1+doc1",
-      "role": "current",
+      "role": "previous",
       "path": "pool/nanokvm/nanokvm-console_1.0.0~rc.13-1+doc1_riscv64.deb",
       "bytes": 8896746,
       "sha256": "69519441636f7f9255ef1783943857d2e6a21468716993fb742f43bf460b12f3",
@@ -94,6 +83,17 @@
         "sources/nanokvm/nano-source-1517-rc13.tar.xz",
         "sources/nanokvm/linux-6.18.60.tar.xz"
       ]
+    },
+    {
+      "package": "nanokvm-console",
+      "version": "1.0.0~rc.14-1+doc1",
+      "role": "current",
+      "path": "pool/nanokvm/nanokvm-console_1.0.0~rc.14-1+doc1_riscv64.deb",
+      "bytes": 8896790,
+      "sha256": "cab29d57485645195f6dca9ad983e16b16051034229245a159704324612bf1d2",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1517-rc14.tar.xz"
+      ]
     }
   ],
   "sources": [
@@ -111,6 +111,11 @@
       "path": "sources/nanokvm/nano-source-1517-rc13.tar.xz",
       "bytes": 6348308,
       "sha256": "4fc26fdee5dae8fda2733da96c60e5d8c644f6276f7e5ad1a525684dd20d7a7c"
+    },
+    {
+      "path": "sources/nanokvm/nano-source-1517-rc14.tar.xz",
+      "bytes": 5701280,
+      "sha256": "b293468f9e46a43ae740162287a3fdecb74b9b134fa28ac69005d2c9a4878554"
     }
   ],
   "client": [

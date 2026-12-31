@@ -42,17 +42,23 @@ apt policy nanokvm-console nanokvm-platform nanokvm-capture nanokvm-kernel
 sudo apt install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console
 ```
 
-RC 13 and kernel package 1517-3 include automatic detection for Lite and later Full wiring. Hardware boot validation is pending on both devices. The following steps are for this test. Eject virtual media first. Proceed only with a recovery path and no other trial pending. Package installation alone preserves the current boot selection.
+RC 14 enables automatic mouse calibration on Lite and Full when no setting has been saved. Explicit off and manual choices are preserved. For dark backgrounds, select the area manually in the mouse menu. Window fitting only resizes the displayed picture. Upgrading from RC 13 requires only the console package. No device reboot is needed.
 
 ```sh
-sudo apt install nanokvm-console=1.0.0~rc.13-1+doc1 nanokvm-kernel=6.18.60+nanokvm1517-3
+sudo apt install --only-upgrade nanokvm-console
+```
+
+**Board detection for earlier installations**. Skip this step if the automatic 1517-3 profile is active. For a first migration eject virtual media, check for pending trials and have a recovery path ready. If a confirmed one-shot trial is still running, a normal boot may be needed first.
+
+```sh
+sudo apt install nanokvm-console=1.0.0~rc.14-1+doc1 nanokvm-kernel=6.18.60+nanokvm1517-3
 sudo nanokvm-kernel status
 sudo nanokvm-kernel trial-auto && sudo systemctl reboot
 ```
 
 After boot check `sudo nanokvm-kernel status` and `sudo cat /run/nanokvm-oled/profile`. Controls require a supported Full, a confirmed boot and an operational OLED. Legacy Alpha controls stay disabled. Automatic recovery requires Linux to start.
 
-[Package sources](sources/nanokvm/nano-source-1517-rc13.tar.xz) · [Previous sources](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Checksums and versions](publications/nanokvm-2026-12-31.json)
+[Package sources](sources/nanokvm/nano-source-1517-rc14.tar.xz) · [RC 13](sources/nanokvm/nano-source-1517-rc13.tar.xz) · [Previous sources](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Checksums and versions](publications/nanokvm-2026-12-31.json)
 
 ## Proxmox Backup Client 4.2.15
 
