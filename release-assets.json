@@ -6,6 +6,12 @@
       "url": "https://github.com/the-ab/deb/releases/download/nas-manager-dependencies-2026-11-22/linux-image-6.18.64-nas-manager-lts_6.18.64-1%2Bnas1_amd64.deb",
       "bytes": 171071944,
       "sha256": "d9644e849ad20904efa8dd0a454238478bad0752cee762d10a28b97f8e99d5a9"
+    },
+    {
+      "path": "sources/nanokvm/linux-6.18.60.tar.xz",
+      "bytes": 154827264,
+      "sha256": "3c2f44ef6acc021a7ad444d9a2e6ec1ef488ff09368793d0004a6080f69d621e",
+      "url": "https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz"
     }
   ]
 }

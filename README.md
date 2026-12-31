@@ -30,17 +30,19 @@ Run `sudo apt update`. Select the component and architecture for your system. Fo
 
 ## NanoKVM Lite and Full
 
-Use `nanokvm-console` and `nanokvm-platform` on existing compatible `riscv64` SD20 systems. Updating the console briefly restarts it. The kernel, video drivers, firmware and SD image are separate. On isolated networks keep the internal source.
+Console, platform, capture and kernel packages are for existing SD20 systems running the direct HDMI stack (Linux build 1517, `riscv64`). Check `uname -v` for the active build. Older camera stacks such as #1490 first require a matching base image. A console update briefly restarts the app. Kernel updates are staged separately and require a verified trial boot.
 
-For direct HTTPS access, also install the archive key verified above at `/etc/apt/keyrings/the-ab-nanokvm.gpg`. The console (1.0.0-rc.10 or later) expects that path and the following files. Configure only one NanoKVM source.
+Install the verified public archive key at `/etc/apt/keyrings/the-ab-nanokvm.gpg`. Use one source with suite `stable` and component `nanokvm`. For a local mirror change the URI to the corresponding URL ending in `/the-ab`. Local stable channels in the web interface require RC 12 or RC 11 revision 4.
 
-- Save the [Deb822 source](sources/nanokvm/nanokvm-public.sources) as `/etc/apt/sources.list.d/nanokvm.sources`.
-- Save the [APT preferences](sources/nanokvm/nanokvm-public.pref) as `/etc/apt/preferences.d/nanokvm.pref`.
 
-Run `sudo apt update` and check `apt policy nanokvm-console nanokvm-platform`. Upgrade with `sudo apt install --only-upgrade nanokvm-console nanokvm-platform`.
 
-[Console source](sources/nanokvm/nanokvm-console-1.0.0-rc.10.tar.xz) · [Platform source](sources/nanokvm/nanokvm-platform-1466-2.tar.xz) · [Console GPLv3](sources/nanokvm/GPL-3.0.txt) · [Go notices](sources/nanokvm/go-notices.txt) · [Web notices](sources/nanokvm/web-notices.json) · [Checksums](publications/nanokvm-2026-12-30.json)
+```sh
+sudo apt update
+apt policy nanokvm-console nanokvm-platform nanokvm-capture nanokvm-kernel
+sudo apt install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console
+```
 
+[Package sources](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Checksums and versions](publications/nanokvm-2026-12-31.json)
 
 ## Proxmox Backup Client 4.2.15
 

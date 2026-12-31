@@ -1,32 +1,106 @@
+Package: nanokvm-capture
+Version: 1517-1+doc1
+Architecture: riscv64
+Maintainer: NanoKVM project
+Section: video
+Priority: optional
+Depends: libc6, systemd, nanokvm-platform (>= 1466-6)
+Installed-Size: 40
+Description: Direct SG2002 HDMI capture with V4L2 and Gluur
+Filename: pool/nanokvm/nanokvm-capture_1517-1+doc1_riscv64.deb
+Size: 15800
+SHA256: 12ae92086cd736f8be0fe6c5274b0709912b533d2629a3a8de1e79acf12936ed
+SHA512: 405d2a959bd0eec5f535024cb93f7e5148390da476f3b25010afb77b6089a91fc1b1eaee6dcba0a2f82f1708ddcabb4f0e5705dce4f259c9f80332788e32703f
+
+Package: nanokvm-capture
+Version: 1517-2+doc1
+Architecture: riscv64
+Maintainer: NanoKVM project
+Section: video
+Priority: optional
+Depends: libc6, systemd, nanokvm-platform (>= 1466-6)
+Installed-Size: 40
+Description: Direct SG2002 HDMI capture with V4L2 and Gluur
+Filename: pool/nanokvm/nanokvm-capture_1517-2+doc1_riscv64.deb
+Size: 15936
+SHA256: e607111fff5114c8cc302bc9f692392d11e4a52370aa45014e7649634b694064
+SHA512: beb90d155c9ea6b0d1eb6e550561c306a67a0e26f4d34413dcd199115e0cce4bc6d494519f9f551ec0a252e4cbe25f4b51ed1e0e84e79f70ca890804359d0e73
+
 Package: nanokvm-console
-Version: 1.0.0~rc.10-1
+Version: 1.0.0~rc.11-4+doc1
 Section: admin
 Priority: optional
 Architecture: riscv64
 Maintainer: NanoKVM project
 Depends: libc6 (>= 2.38), systemd, init-system-helpers
-Installed-Size: 22160
+Installed-Size: 22395
 Description: NanoKVM Lite and Full H.264 console and hardware settings
  Web console, server and board helper for the private SD20 system.
  The capture service, kernel and firmware stay on the device.
-Filename: pool/nanokvm/nanokvm-console_1.0.0~rc.10-1_riscv64.deb
-Size: 6965896
-SHA256: ba58920c3ae77495aa88e51300f34160adc71c06db7e3278d5e97e85d96d7fc1
-SHA512: 3f0b0abfbc0b9e9f438621b9e2f77b73ae903db102b9e086b960ce9b5a12bdc1d672f2871dcca1158810727292a1b96ff6f5dd0b0552fe064f538433ae9ef4fb
+Filename: pool/nanokvm/nanokvm-console_1.0.0~rc.11-4+doc1_riscv64.deb
+Size: 8893968
+SHA256: c4df9c76291ff289a9101982f9eb75eed60e71502276d426ceda306ef1c2e047
+SHA512: db7bfdedaba1068a3c051ec5f49c8b09f037fb9a194ee1f8a4d2e18c79204c86f520a4ebf60898af0d7fe9ef41a054a72795a6bdde709aef3766e92b4e135da4
+
+Package: nanokvm-console
+Version: 1.0.0~rc.12-1+doc1
+Section: admin
+Priority: optional
+Architecture: riscv64
+Maintainer: NanoKVM project
+Depends: libc6 (>= 2.38), systemd, init-system-helpers
+Installed-Size: 22395
+Description: NanoKVM Lite and Full H.264 console and hardware settings
+ Web console, server and board helper for the private SD20 system.
+ The capture service, kernel and firmware stay on the device.
+Filename: pool/nanokvm/nanokvm-console_1.0.0~rc.12-1+doc1_riscv64.deb
+Size: 8894394
+SHA256: df746b6aaacd2964f7c04c6e59d46f88270814f20e88a2a68f4ace07ef1498ef
+SHA512: 79508bb9fb603d6adbea5e0ad5b17300e4861323c0033606c00f787b5329a7ed49bed739c4531d46abe08bcbe7c38db0c16223aab8ec3b04c48c51d0bec01e76
+
+Package: nanokvm-kernel
+Version: 6.18.60+nanokvm1517-2
+Architecture: riscv64
+Maintainer: NanoKVM project
+Section: admin
+Priority: optional
+Depends: systemd, coreutils, mount, nanokvm-capture (>= 1517-1)
+Installed-Size: 27511
+Description: NanoKVM SD20 kernel and confirmed one-shot activation
+ Installation stages the approved kernel and device tree without touching FAT.
+ Explicit activation requires a reboot followed by automatic local verification.
+Filename: pool/nanokvm/nanokvm-kernel_6.18.60+nanokvm1517-2_riscv64.deb
+Size: 9910434
+SHA256: d0b9f76f9e069e4114a953e105b3578d96c9ed98a27393e5a3fe2a27636974e4
+SHA512: 69c977123f22f3383745c611cc7553c38ec400ed09326dc3f9e33c50ba75854f05f7a3470a98ae33dd20f3a931c8b6d0a267f36e1039a9339e7ce43f0ab7e356
 
 Package: nanokvm-platform
-Version: 1466-2
+Version: 1466-6+doc1
 Architecture: riscv64
 Maintainer: NanoKVM project
 Section: admin
 Priority: optional
 Depends: libc6, systemd
-Installed-Size: 57
+Installed-Size: 90
 Description: NanoKVM Lite and Full SD20 services and system helpers
  Private system package for the common Lite and Full image.
- Bootloader, CODA980 firmware and device identities stay on the SD.
-Filename: pool/nanokvm/nanokvm-platform_1466-2_riscv64.deb
-Size: 14996
-SHA256: a5c04b6cceab4061aba405ff040dc94c77ff02dd616df47e5193a85038795540
-SHA512: ee274ee5a6d46d92f71cacdbff45f74ffbdd56bc09412d48ba7ba06371a70d8fa4b84761ce8327a59cade5c7b1473160cea2983dee37d9c4881ceea0601d97d5
+Filename: pool/nanokvm/nanokvm-platform_1466-6+doc1_riscv64.deb
+Size: 19392
+SHA256: cd5519835bc233697a73bfc272977908f67e6935955e1bb68d1883550009e5fa
+SHA512: bae7de4903cdd61044eaf999be48bcdba6e6f8ab156799af233ed65c19aeaf0f216b2d683202a3f83d18e57bb6f8d2eede85bbf318ef58508f54ce37f3c64289
+
+Package: nanokvm-platform
+Version: 1466-7+doc1
+Architecture: riscv64
+Maintainer: NanoKVM project
+Section: admin
+Priority: optional
+Depends: libc6, systemd
+Installed-Size: 90
+Description: NanoKVM Lite and Full SD20 services and system helpers
+ Private system package for the common Lite and Full image.
+Filename: pool/nanokvm/nanokvm-platform_1466-7+doc1_riscv64.deb
+Size: 19542
+SHA256: d05370c02e364eb1a9c79f45c13e7d681161156ed6d0bbfa33dbf94487eb3af0
+SHA512: 66c7d720d67250205fef160ed17fd4339572d16e0e8a6fff61b364e1785e29f014c91af1ce734ad61aa88af8028370eeaa99cf8c6601c48e29452181d2367d19
 
