@@ -42,7 +42,17 @@ apt policy nanokvm-console nanokvm-platform nanokvm-capture nanokvm-kernel
 sudo apt install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console
 ```
 
-[Package sources](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Checksums and versions](publications/nanokvm-2026-12-31.json)
+RC 13 and kernel package 1517-3 include automatic detection for Lite and later Full wiring. Hardware boot validation is pending on both devices. The following steps are for this test. Eject virtual media first. Proceed only with a recovery path and no other trial pending. Package installation alone preserves the current boot selection.
+
+```sh
+sudo apt install nanokvm-console=1.0.0~rc.13-1+doc1 nanokvm-kernel=6.18.60+nanokvm1517-3
+sudo nanokvm-kernel status
+sudo nanokvm-kernel trial-auto && sudo systemctl reboot
+```
+
+After boot check `sudo nanokvm-kernel status` and `sudo cat /run/nanokvm-oled/profile`. Controls require a supported Full, a confirmed boot and an operational OLED. Legacy Alpha controls stay disabled. Automatic recovery requires Linux to start.
+
+[Package sources](sources/nanokvm/nano-source-1517-rc13.tar.xz) · [Previous sources](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Checksums and versions](publications/nanokvm-2026-12-31.json)
 
 ## Proxmox Backup Client 4.2.15
 

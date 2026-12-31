@@ -43,7 +43,17 @@ apt policy nanokvm-console nanokvm-platform nanokvm-capture nanokvm-kernel
 sudo apt install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console
 ```
 
-[Paketquellen](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Prüfsummen und Versionen](publications/nanokvm-2026-12-31.json)
+RC 13 und Kernelpaket 1517-3 enthalten die gemeinsame Geräteerkennung für Lite und Full mit neuerer Platinenbelegung. Der Starttest auf beiden Geräten steht noch aus. Die folgenden Schritte sind für diesen Test vorgesehen. Virtuelle Medien zuerst auswerfen. Nur ohne offene Startprüfung und bei verfügbarer Rückfallmöglichkeit fortfahren. Der Installationsvorgang selbst ändert die Bootauswahl nicht.
+
+```sh
+sudo apt install nanokvm-console=1.0.0~rc.13-1+doc1 nanokvm-kernel=6.18.60+nanokvm1517-3
+sudo nanokvm-kernel status
+sudo nanokvm-kernel trial-auto && sudo systemctl reboot
+```
+
+Nach dem Neustart mit `sudo nanokvm-kernel status` und `sudo cat /run/nanokvm-oled/profile` prüfen. Taster sind nur auf unterstützten Full-Platinen nach bestätigtem Start und funktionierendem OLED verfügbar. Frühere Alpha-Platinen bleiben gesperrt. Die automatische Rückkehr setzt einen funktionierenden Linux-Start voraus.
+
+[Paketquellen](sources/nanokvm/nano-source-1517-rc13.tar.xz) · [Bisherige Quellen](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Prüfsummen und Versionen](publications/nanokvm-2026-12-31.json)
 
 ## Proxmox Backup Client 4.2.15
 
