@@ -14,3 +14,9 @@ Private signing material is managed separately and is never committed. Keep a se
 Official references: [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [APT source format](https://manpages.debian.org/unstable/apt/sources.list.5.en.html).
 
 Tools 1.0.3 install versioned files directly under `/boot`. Never overwrite an existing package version with different bytes. Retirement of obsolete versions requires explicit owner scope and a verified replacement; it never removes installed kernels on clients.
+
+## Reusing NanoKVM sources
+
+Before adding an archive, compare its SHA-256 with existing NanoKVM publication records. Reuse an existing path and checksum in `publications/nanokvm-YYYY-MM-DD.json` for every package built from those sources. A new package version alone does not require another copy. Keep unchanged components such as the Linux base separate from updated sources.
+
+Keep earlier publication records intact. To retire a tracked file from the current tree, record its filename under the full, already published commit containing it in `scripts/nanokvm-history.json`. Remove the file from the current tree and update the [source guide](sources/nanokvm/README.md). Pages restores it from that commit and checks its length and SHA-256. Shallow checkouts use the same commit on GitHub. Test the assembled site before pushing. Assembly rejects changed pins, duplicate content at different paths, unlisted source archives and missing package sources.

@@ -55,7 +55,7 @@ sudo nanokvm-kernel status
 
 Nach Abschluss von APT bereitet der Dienst einen geänderten Kernel automatisch vor. Erst bei anstehendem Teststart (`pending`) das NanoKVM geordnet neu starten. Die lokalen Prüfungen bestätigen den Start automatisch. Die Wiederherstellung setzt voraus, dass Linux und der Starthelfer anlaufen. Danach `uname -v` und `sudo nanokvm-kernel status` prüfen. Der Suffix `avc1461` in `uname -r` bezeichnet die ABI.
 
-[Paketquellen](sources/nanokvm/nano-source-1524-rc20.tar.xz) · [Linux 6.18.60](https://the-ab.github.io/deb/sources/nanokvm/linux-6.18.60.tar.xz) · [Versionen und Prüfsummen](publications/nanokvm-2027-01-02.json)
+[Paketquellen](sources/nanokvm/nano-source-1524-rc20.tar.xz) · [Quellen nach Paket](sources/nanokvm/README.md) · [Linux 6.18.60](https://the-ab.github.io/deb/sources/nanokvm/linux-6.18.60.tar.xz) · [Versionen und Prüfsummen](publications/nanokvm-2027-01-02.json)
 
 ## Proxmox Backup Client 4.2.15
 

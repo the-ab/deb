@@ -55,7 +55,7 @@ sudo nanokvm-kernel status
 
 After APT exits the service automatically prepares a changed kernel. Wait for a pending trial before rebooting the NanoKVM. Local checks confirm successful boots. Recovery requires Linux and the helper to start. Check `uname -v` and `sudo nanokvm-kernel status` after reboot. The `avc1461` suffix in `uname -r` identifies the ABI.
 
-[Package sources](sources/nanokvm/nano-source-1524-rc20.tar.xz) · [Linux 6.18.60](https://the-ab.github.io/deb/sources/nanokvm/linux-6.18.60.tar.xz) · [Versions and checksums](publications/nanokvm-2027-01-02.json)
+[Package sources](sources/nanokvm/nano-source-1524-rc20.tar.xz) · [Source guide](sources/nanokvm/README.md) · [Linux 6.18.60](https://the-ab.github.io/deb/sources/nanokvm/linux-6.18.60.tar.xz) · [Versions and checksums](publications/nanokvm-2027-01-02.json)
 
 ## Proxmox Backup Client 4.2.15
 

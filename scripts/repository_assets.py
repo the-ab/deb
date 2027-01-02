@@ -90,6 +90,29 @@ def pool_admission(root, path, catalogue):
         require(path.stat().st_size < GIT_POOL_LIMIT, "ordinary Git pool package exceeds95MiB")
 
 
+def download(path, row):
+    fd, temporary = tempfile.mkstemp(prefix=".download-", dir=path.parent)
+    try:
+        count = 0
+        sha = hashlib.sha256()
+        with os.fdopen(fd, "wb") as out, urlopen(row["url"], timeout=60) as response:
+            require(urlsplit(response.url).scheme == "https", "asset redirect transport")
+            while chunk := response.read(1024 * 1024):
+                count += len(chunk)
+                require(count <= row["bytes"], "oversized asset response")
+                sha.update(chunk)
+                out.write(chunk)
+            out.flush()
+            os.fsync(out.fileno())
+        require(count == row["bytes"] and sha.hexdigest() == row["sha256"], "asset download content mismatch")
+        os.chmod(temporary, 0o644)
+        os.replace(temporary, path)
+        verified(path, row)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
 def fetch(root):
     catalogue = assets(root)
     for rel, row in catalogue.items():
@@ -99,26 +122,7 @@ def fetch(root):
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         require(not path.parent.is_symlink(), "asset directory link")
-        fd, temporary = tempfile.mkstemp(prefix=".download-", dir=path.parent)
-        try:
-            count = 0
-            sha = hashlib.sha256()
-            with os.fdopen(fd, "wb") as out, urlopen(row["url"], timeout=60) as response:
-                require(urlsplit(response.url).scheme == "https", "asset redirect transport")
-                while chunk := response.read(1024 * 1024):
-                    count += len(chunk)
-                    require(count <= row["bytes"], "oversized asset response")
-                    sha.update(chunk)
-                    out.write(chunk)
-                out.flush()
-                os.fsync(out.fileno())
-            require(count == row["bytes"] and sha.hexdigest() == row["sha256"], "asset download content mismatch")
-            os.chmod(temporary, 0o644)
-            os.replace(temporary, path)
-            verified(path, row)
-        finally:
-            if os.path.exists(temporary):
-                os.unlink(temporary)
+        download(path, row)
     return catalogue
 
 
@@ -181,6 +185,60 @@ def verify_site(root):
     return count
 
 
+def nanokvm_sources(root, site):
+    """Keep earlier download URLs valid without tracking extra copies on main."""
+    pins, by_hash, referenced = {}, {}, set()
+    for publication in sorted((site / "publications").glob("nanokvm-????-??-??.json")):
+        data = json.loads(publication.read_text())
+        rows = [r for key in ("sources", "support_files", "client") for r in data.get(key, [])]
+        for package in data["packages"]:
+            # The first publication used a single embedded source record.
+            if "source" in package:
+                rows.append(package["source"])
+            else:
+                require(package.get("source_paths"), "missing NanoKVM package source")
+                referenced.update(package["source_paths"])
+        for row in rows:
+            name, size, sha = row["path"], row["bytes"], row["sha256"]
+            require(re.fullmatch(r"sources/nanokvm/[A-Za-z0-9][A-Za-z0-9._+~-]*", name)
+                    and type(size) is int and 0 < size < SITE_LIMIT
+                    and re.fullmatch(r"[a-f0-9]{64}", sha), "invalid NanoKVM publication pin")
+            pin = {"path": name, "bytes": size, "sha256": sha}
+            require(pins.setdefault(name, pin) == pin, "conflicting NanoKVM source: " + name)
+            require(by_hash.setdefault(sha, name) == name,
+                    "reuse existing NanoKVM source: " + by_hash[sha])
+    require(referenced <= pins.keys(), "unlisted NanoKVM package source")
+    history_file = root / "scripts/nanokvm-history.json"
+    if not pins and not history_file.exists() and not (site / "sources/nanokvm").exists():
+        return 0
+    history = json.loads(history_file.read_text())
+    for rev, filenames in history.items():
+        require(re.fullmatch(r"[a-f0-9]{40}", rev), "invalid NanoKVM history commit")
+        for filename in filenames:
+            name = "sources/nanokvm/" + filename
+            require(name in pins, "unlisted historical NanoKVM source")
+            path = site / name
+            require(not path.exists(), "historical NanoKVM file already present: " + name)
+            pin = pins[name]
+            git = ["git", "-C", str(root), "cat-file"]
+            obj = rev + ":" + name
+            if subprocess.run(git + ["-e", obj], stderr=subprocess.DEVNULL).returncode == 0:
+                require(int(subprocess.check_output(git + ["-s", obj])) == pin["bytes"],
+                        "historical NanoKVM size mismatch")
+                with path.open("xb") as out:
+                    subprocess.run(git + ["blob", obj], stdout=out, check=True)
+            else:
+                # A shallow Pages checkout may lack this object. Never fetch
+                # from a moving ref or from a URL supplied by a publication.
+                url = "https://raw.githubusercontent.com/the-ab/deb/" + rev + "/" + name
+                download(path, dict(pin, url=url))
+    for name, row in pins.items():
+        verified(site / name, row)
+    for path in (site / "sources/nanokvm").glob("*.tar.*"):
+        require(path.relative_to(site).as_posix() in pins, "unreferenced NanoKVM source: " + path.name)
+    return len(pins)
+
+
 def assemble(root, site):
     require(not site.exists() and not site.is_relative_to(root), "site must be a new directory outside the checkout")
     catalogue = fetch(root)
@@ -203,12 +261,13 @@ def assemble(root, site):
         source = root / name
         require(source.is_file() and not source.is_symlink(), "missing public site file: " + name)
         shutil.copyfile(source, site / name)
+    source_count = nanokvm_sources(root, site)
     files = [p for p in site.rglob("*") if p.is_file()]
     require(all(not p.is_symlink() and p.stat().st_nlink == 1 for p in files), "site contains a link")
     size = sum(p.stat().st_size for p in files)
     require(size < SITE_LIMIT, "Pages site exceeds1GB")
     return {"bytes": size, "files": len(files), "package_index_entries": verify_site(site),
-            "release_assets": len(catalogue)}
+            "release_assets": len(catalogue), "nanokvm_sources": source_count}
 
 
 def main():
