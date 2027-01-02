@@ -30,35 +30,32 @@ Run `sudo apt update`. Select the component and architecture for your system. Fo
 
 ## NanoKVM Lite and Full
 
-Console, platform, capture and kernel packages are for existing SD20 systems running the direct HDMI stack (Linux build 1517, `riscv64`). Check `uname -v` for the active build. Older camera stacks such as #1490 first require a matching base image. A console update briefly restarts the app. Kernel updates are staged separately and require a verified trial boot.
+For existing SD20 installations with Gluur and direct HDMI capture (V4L2) on `riscv64`. Both variants use the same four packages. Older camera stacks require a matching base image first.
 
-Install the verified public archive key at `/etc/apt/keyrings/the-ab-nanokvm.gpg`. Use one source with suite `stable` and component `nanokvm`. For a local mirror change the URI to the corresponding URL ending in `/the-ab`. Local stable channels in the web interface require RC 12 or RC 11 revision 4.
+| Package | Current | Previous |
+| --- | --- | --- |
+| nanokvm-kernel | `6.18.60+nanokvm1524-1` | `6.18.60+nanokvm1523-1` |
+| nanokvm-console | `1.0.0~rc.20-1` | `1.0.0~rc.19-1` |
+| nanokvm-capture | `1522-1` | `1521-1` |
+| nanokvm-platform | `1466-7+doc1` | `1466-6+doc1` |
 
+Kernel #1524 requires RC 20 and #1523 requires RC 19. **Both require capture 1522-1**, including on rollback. RC 20 shows measured HDMI Hz independently of the FPS limit. Automatic resolution follows the input up to 1920 × 1080. Certain VGA and 27 MHz timings remain unsupported.
 
+Use one NanoKVM source. For new setups install the verified archive key above at `/etc/apt/keyrings/the-ab-nanokvm.gpg`, the [Deb822 source](sources/nanokvm/nanokvm-public.sources) at `/etc/apt/sources.list.d/nanokvm.sources` and the [preferences](sources/nanokvm/nanokvm-public.pref) at `/etc/apt/preferences.d/nanokvm.pref`. For a signed local mirror change only the URI. Keep suite and component `stable/nanokvm`.
 
-```sh
-sudo apt update
-apt policy nanokvm-console nanokvm-platform nanokvm-capture nanokvm-kernel
-sudo apt install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console
-```
-
-RC 14 enables automatic mouse calibration on Lite and Full when no setting has been saved. Explicit off and manual choices are preserved. For dark backgrounds, select the area manually in the mouse menu. Window fitting only resizes the displayed picture. Upgrading from RC 13 requires only the console package. No device reboot is needed.
-
-```sh
-sudo apt install --only-upgrade nanokvm-console
-```
-
-**Board detection for earlier installations**. Skip this step if the automatic 1517-3 profile is active. For a first migration eject virtual media, check for pending trials and have a recovery path ready. If a confirmed one-shot trial is still running, a normal boot may be needed first.
+Eject virtual media and check the simulated transaction before upgrading. Expect a brief web console interruption.
 
 ```sh
-sudo apt install nanokvm-console=1.0.0~rc.14-1+doc1 nanokvm-kernel=6.18.60+nanokvm1517-3
+sudo apt-get update
+apt policy nanokvm-platform nanokvm-capture nanokvm-console nanokvm-kernel
+apt-get -s install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console nanokvm-kernel
+sudo apt-get --no-remove install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console nanokvm-kernel
 sudo nanokvm-kernel status
-sudo nanokvm-kernel trial-auto && sudo systemctl reboot
 ```
 
-After boot check `sudo nanokvm-kernel status` and `sudo cat /run/nanokvm-oled/profile`. Controls require a supported Full, a confirmed boot and an operational OLED. Legacy Alpha controls stay disabled. Automatic recovery requires Linux to start.
+After APT exits the service automatically prepares a changed kernel. Wait for a pending trial before rebooting the NanoKVM. Local checks confirm successful boots. Recovery requires Linux and the helper to start. Check `uname -v` and `sudo nanokvm-kernel status` after reboot. The `avc1461` suffix in `uname -r` identifies the ABI.
 
-[Package sources](sources/nanokvm/nano-source-1517-rc14.tar.xz) · [RC 13](sources/nanokvm/nano-source-1517-rc13.tar.xz) · [Previous sources](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Checksums and versions](publications/nanokvm-2026-12-31.json)
+[Package sources](sources/nanokvm/nano-source-1524-rc20.tar.xz) · [Linux 6.18.60](https://the-ab.github.io/deb/sources/nanokvm/linux-6.18.60.tar.xz) · [Versions and checksums](publications/nanokvm-2027-01-02.json)
 
 ## Proxmox Backup Client 4.2.15
 

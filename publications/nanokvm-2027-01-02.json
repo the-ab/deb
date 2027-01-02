@@ -1,0 +1,128 @@
+{
+  "distribution": "stable",
+  "component": "nanokvm",
+  "date": "2027-01-02",
+  "architecture": "riscv64",
+  "target": "NanoKVM Lite and Full, existing direct HDMI / V4L2 SD20 installations with Gluur",
+  "packages": [
+    {
+      "package": "nanokvm-capture",
+      "version": "1521-1",
+      "role": "previous",
+      "path": "pool/nanokvm/nanokvm-capture_1521-1_riscv64.deb",
+      "bytes": 17248,
+      "sha256": "5b0ea190bc7a98fdd60dccc3401723016f42ac8a4cd6c7fec8e7eb5d28510d78",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1524-rc20.tar.xz"
+      ]
+    },
+    {
+      "package": "nanokvm-capture",
+      "version": "1522-1",
+      "role": "current",
+      "path": "pool/nanokvm/nanokvm-capture_1522-1_riscv64.deb",
+      "bytes": 18020,
+      "sha256": "41f9e1934428b43e4cef77e12211a51267797c752735db05234bbf11b0c882bd",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1524-rc20.tar.xz"
+      ]
+    },
+    {
+      "package": "nanokvm-console",
+      "version": "1.0.0~rc.19-1",
+      "role": "previous",
+      "path": "pool/nanokvm/nanokvm-console_1.0.0~rc.19-1_riscv64.deb",
+      "bytes": 7005448,
+      "sha256": "cf9bfe0c108489c7f2f5c486bbfc8a9067dca3e30073fc1e8eaa46317b9a6988",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1524-rc20.tar.xz"
+      ]
+    },
+    {
+      "package": "nanokvm-console",
+      "version": "1.0.0~rc.20-1",
+      "role": "current",
+      "path": "pool/nanokvm/nanokvm-console_1.0.0~rc.20-1_riscv64.deb",
+      "bytes": 7006072,
+      "sha256": "7b6f0a47d0caad25642d3b8b06fac053726618d2fff4ca0d54078fcf6e17c64d",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1524-rc20.tar.xz"
+      ]
+    },
+    {
+      "package": "nanokvm-kernel",
+      "version": "6.18.60+nanokvm1523-1",
+      "role": "previous",
+      "path": "pool/nanokvm/nanokvm-kernel_6.18.60+nanokvm1523-1_riscv64.deb",
+      "bytes": 7968552,
+      "sha256": "19f3734843414c37726635484d7cc31e4b87c58935ed01eac84ec1c2eac3046f",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1524-rc20.tar.xz",
+        "sources/nanokvm/linux-6.18.60.tar.xz"
+      ]
+    },
+    {
+      "package": "nanokvm-kernel",
+      "version": "6.18.60+nanokvm1524-1",
+      "role": "current",
+      "path": "pool/nanokvm/nanokvm-kernel_6.18.60+nanokvm1524-1_riscv64.deb",
+      "bytes": 7968452,
+      "sha256": "326f1578093794eadd00ec42a91a1fdf4159fd6ace271da15b0a949659741d1e",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1524-rc20.tar.xz",
+        "sources/nanokvm/linux-6.18.60.tar.xz"
+      ]
+    },
+    {
+      "package": "nanokvm-platform",
+      "version": "1466-6+doc1",
+      "role": "previous",
+      "path": "pool/nanokvm/nanokvm-platform_1466-6+doc1_riscv64.deb",
+      "bytes": 19392,
+      "sha256": "cd5519835bc233697a73bfc272977908f67e6935955e1bb68d1883550009e5fa",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1517-rc12.tar.xz"
+      ]
+    },
+    {
+      "package": "nanokvm-platform",
+      "version": "1466-7+doc1",
+      "role": "current",
+      "path": "pool/nanokvm/nanokvm-platform_1466-7+doc1_riscv64.deb",
+      "bytes": 19542,
+      "sha256": "d05370c02e364eb1a9c79f45c13e7d681161156ed6d0bbfa33dbf94487eb3af0",
+      "source_paths": [
+        "sources/nanokvm/nano-source-1517-rc12.tar.xz"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "sources/nanokvm/nano-source-1517-rc12.tar.xz",
+      "bytes": 6559172,
+      "sha256": "f0d8c62f59e31d31d07f9927271291cdcb47b70247f1e064d9e2a5486ffbcae6"
+    },
+    {
+      "path": "sources/nanokvm/linux-6.18.60.tar.xz",
+      "bytes": 154827264,
+      "sha256": "3c2f44ef6acc021a7ad444d9a2e6ec1ef488ff09368793d0004a6080f69d621e"
+    },
+    {
+      "path": "sources/nanokvm/nano-source-1524-rc20.tar.xz",
+      "bytes": 5839280,
+      "sha256": "61c189490fd8c54081e1d272f34b3821953c8d9ab83b81612dda772bc88162e3"
+    }
+  ],
+  "client": [
+    {
+      "path": "sources/nanokvm/nanokvm-public.sources",
+      "bytes": 152,
+      "sha256": "493383c530d97b674fd718995201b372aba0ccffcdc1b1a03c1294e64d8d6a80"
+    },
+    {
+      "path": "sources/nanokvm/nanokvm-public.pref",
+      "bytes": 269,
+      "sha256": "eb0dcdbee7db29a785c2634d0e8a3564f9cc4b473bf70b753a8558412d63fb4b"
+    }
+  ]
+}

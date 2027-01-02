@@ -30,36 +30,32 @@ Anschließend `sudo apt update` ausführen. Komponente und Architektur passend z
 
 ## NanoKVM Lite und Full
 
-Für bestehende SD20-Systeme mit der direkten HDMI-Aufnahme (Linux-Build 1517, `riscv64`) gibt es Konsole, Plattform, Aufnahme und Kernel. Mit `uname -v` den laufenden Build prüfen. Ältere Kameratreiber wie #1490 benötigen zuerst ein passendes Basisimage. Das App-Update startet die Webkonsole kurz neu. Kernelupdates werden getrennt bereitgestellt und benötigen einen geprüften Teststart.
+Für vorhandene SD20-Systeme mit Gluur und direkter HDMI-Aufnahme (V4L2) auf `riscv64`. Beide Varianten erhalten dieselben vier Pakete. Eine Installation mit altem Kameratreiber benötigt zuerst ein passendes Basisimage.
 
-Den oben geprüften öffentlichen Schlüssel unter `/etc/apt/keyrings/the-ab-nanokvm.gpg` ablegen. Genau eine Quelle mit Suite `stable` und Komponente `nanokvm` verwenden. Bei einem lokalen Spiegel die URI durch die entsprechende Adresse mit Pfad `/the-ab` ersetzen. Die Webverwaltung unterstützt diese lokale Kombination ab RC 12 und RC 11 Revision 4.
+| Paket | Aktuell | Vorgänger |
+| --- | --- | --- |
+| nanokvm-kernel | `6.18.60+nanokvm1524-1` | `6.18.60+nanokvm1523-1` |
+| nanokvm-console | `1.0.0~rc.20-1` | `1.0.0~rc.19-1` |
+| nanokvm-capture | `1522-1` | `1521-1` |
+| nanokvm-platform | `1466-7+doc1` | `1466-6+doc1` |
 
-- [Deb822-Quelle](sources/nanokvm/nanokvm-public.sources) als `/etc/apt/sources.list.d/nanokvm.sources`
-- [APT-Prioritäten](sources/nanokvm/nanokvm-public.pref) als `/etc/apt/preferences.d/nanokvm.pref`
+Kernel #1524 benötigt RC 20, #1523 benötigt RC 19. **Beide benötigen Aufnahme 1522-1**, auch beim Rückwechsel. RC 20 zeigt die gemessene HDMI-Frequenz unabhängig von der FPS-Grenze an. Die Automatik übernimmt die Eingangsgröße bis 1920 × 1080. Einzelne VGA- und 27-MHz-Timings bleiben eingeschränkt.
 
-```sh
-sudo apt update
-apt policy nanokvm-console nanokvm-platform nanokvm-capture nanokvm-kernel
-sudo apt install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console
-```
+Eine vorhandene NanoKVM-Quelle nur einmal einrichten. Für neue Installationen den oben geprüften Schlüssel unter `/etc/apt/keyrings/the-ab-nanokvm.gpg` ablegen. Die [Deb822-Quelle](sources/nanokvm/nanokvm-public.sources) nach `/etc/apt/sources.list.d/nanokvm.sources` und die [Prioritäten](sources/nanokvm/nanokvm-public.pref) nach `/etc/apt/preferences.d/nanokvm.pref` kopieren. Für einen signierten lokalen Spiegel nur die URI ändern. Suite und Komponente bleiben `stable/nanokvm`.
 
-RC 14 aktiviert für Lite und Full die automatische Mauskalibrierung, wenn noch keine Einstellung gespeichert ist. Unter **Maus → Mauskalibrierung** bleiben auch „Aus“ und manuell gewählte Bereiche erhalten. Bei einem dunklen Bild lässt sich der Bereich von Hand festlegen. „An Fenster anpassen“ ändert die Darstellungsgröße. Für das Update von RC 13 reicht die Konsole. Das NanoKVM kann eingeschaltet bleiben.
-
-```sh
-sudo apt install --only-upgrade nanokvm-console
-```
-
-**Geräteerkennung für frühere Installationen**. Wer bereits das gemeinsame Profil mit 1517-3 verwendet, überspringt diesen Schritt. Für die erstmalige Umstellung zuerst alle virtuellen Medien auswerfen und einen Rückweg sicherstellen. Bei einem laufenden oder vorgemerkten Test zuerst den Startstatus klären. Nach einem bestätigten Einmalstart kann zunächst ein regulärer Neustart nötig sein.
+Vor dem Upgrade virtuelle Medien auswerfen. Den simulierten Paketwechsel prüfen. Die Webkonsole kann beim Update kurz aussetzen.
 
 ```sh
-sudo apt install nanokvm-console=1.0.0~rc.14-1+doc1 nanokvm-kernel=6.18.60+nanokvm1517-3
+sudo apt-get update
+apt policy nanokvm-platform nanokvm-capture nanokvm-console nanokvm-kernel
+apt-get -s install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console nanokvm-kernel
+sudo apt-get --no-remove install --only-upgrade nanokvm-platform nanokvm-capture nanokvm-console nanokvm-kernel
 sudo nanokvm-kernel status
-sudo nanokvm-kernel trial-auto && sudo systemctl reboot
 ```
 
-Nach dem Neustart mit `sudo nanokvm-kernel status` und `sudo cat /run/nanokvm-oled/profile` prüfen. Taster sind nur auf unterstützten Full-Platinen nach bestätigtem Start und funktionierendem OLED verfügbar. Frühere Alpha-Platinen bleiben gesperrt. Die automatische Rückkehr setzt einen funktionierenden Linux-Start voraus.
+Nach Abschluss von APT bereitet der Dienst einen geänderten Kernel automatisch vor. Erst bei anstehendem Teststart (`pending`) das NanoKVM geordnet neu starten. Die lokalen Prüfungen bestätigen den Start automatisch. Die Wiederherstellung setzt voraus, dass Linux und der Starthelfer anlaufen. Danach `uname -v` und `sudo nanokvm-kernel status` prüfen. Der Suffix `avc1461` in `uname -r` bezeichnet die ABI.
 
-[Paketquellen](sources/nanokvm/nano-source-1517-rc14.tar.xz) · [RC 13](sources/nanokvm/nano-source-1517-rc13.tar.xz) · [Bisherige Quellen](sources/nanokvm/nano-source-1517-rc12.tar.xz) · [Linux 6.18.60](https://github.com/the-ab/deb/releases/download/nanokvm-1517-rc12-sources/linux-6.18.60.tar.xz) · [Prüfsummen und Versionen](publications/nanokvm-2026-12-31.json)
+[Paketquellen](sources/nanokvm/nano-source-1524-rc20.tar.xz) · [Linux 6.18.60](https://the-ab.github.io/deb/sources/nanokvm/linux-6.18.60.tar.xz) · [Versionen und Prüfsummen](publications/nanokvm-2027-01-02.json)
 
 ## Proxmox Backup Client 4.2.15
 
